@@ -1,21 +1,23 @@
-/* styles.css */
+/* styles.css — Sistema de Estilos Consolidado Single-Page (Barberos Inc. | IHC - UNSA) */
 
 /* 
- * Principios y Consideraciones de CSS:
- * Principio 1: Legibilidad y enfoque. Evitamos saltos bruscos en el scroll (smooth behavior)
- * Principio 13: Consistencia. Mantenemos el aspecto de los videos igualitario usando un contenedor wrapper.
+ * Principios de IHC y Leyes de la Gestalt aplicados en CSS:
+ * - Principio de Legibilidad y Contraste WCAG AA/AAA: transiciones suaves y jerarquía visual clara.
+ * - Principio de Minimización del Coste de Acceso: Scroll suave, sidebar colapsable con ScrollSpy.
+ * - Ley de Figura-Fondo (Gestalt): Fondos decorativos SVG en baja opacidad vs. tarjetas elevadas.
+ * - Prevención de Desplazamiento de Layout (CLS): Contenedores .img-placeholder-slot con aspect-ratio 16/9.
  */
 
 html {
     scroll-behavior: smooth;
 }
 
-/* Utilidad para hacer los videos/iframes (YouTube/Vimeo) responsive 
+/* Utilidad para hacer los videos/iframes (Google Drive / YouTube) responsive 
    manteniendo estrictamente el aspect ratio 16:9 */
 .video-responsive {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 Aspect Ratio (9 / 16 * 100) */
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
 }
 
 .video-responsive i.fa-regular,
@@ -25,14 +27,12 @@ html {
 .video-responsive iframe,
 .video-responsive video {
     position: absolute;
-    /* Elementos centrados (iconos de placeholder) */
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
 }
 
 .video-responsive span {
-    /* Reposicionar el badge a la esquina inferior izquierda */
     top: auto;
     left: 1rem;
     bottom: 1rem;
@@ -49,15 +49,15 @@ html {
     transform: none;
 }
 
-/* Conector visual de la línea de tiempo */
+/* Conector visual de la línea de tiempo (Ley de Continuidad - Gestalt) */
 .timeline-container::before {
     content: '';
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -2px; /* Alineación con el borde */
+    left: -2px;
     width: 4px;
-    background-color: #38bdf8; /* bg-sulleyLight */
+    background-color: #38bdf8;
     z-index: 0;
     border-radius: 4px;
 }
@@ -66,56 +66,172 @@ html {
     z-index: 1;
 }
 
-/* Transición suave para el carrusel de bocetos */
+/* Transición suave para los carruseles (VR y DataForge Storyboard) */
 .carousel-track {
     transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .carousel-slide {
-    /* Evita que los textos dentro se seleccionen accidentalmente al hacer click */
     user-select: none;
 }
 
-/* Estilos dinámicos para los indicadores del carrusel */
-.indicator {
+/* Indicadores del carrusel VR */
+.indicator,
+.sb-indicator {
     transition: all 0.3s ease;
 }
 
 .indicator.active {
-    background-color: #0284c7; /* bg-sulley */
-    width: 1.5rem; /* Expansión visual para indicar el estado activo */
+    background-color: #0284c7;
+    width: 1.5rem;
 }
 
-/* ========================================== */
-/* Estilos para el Scrollspy (Principio 11)   */
-/* ========================================== */
+/* ================================================================ */
+/* SCROLLSPY Y BARRA LATERAL COLAPSABLE (Minimizar Coste de Acceso) */
+/* ================================================================ */
 .spy-link.active {
-    color: #0284c7; /* sulley */
-    background-color: rgba(56, 189, 248, 0.1); /* sulleyLight/10 */
+    color: #0284c7;
+    background-color: rgba(56, 189, 248, 0.14);
     font-weight: 700;
 }
+
 .spy-link.active i {
-    color: #84cc16; /* mike - resalte verde */
+    color: #84cc16;
 }
 
-/* Transiciones suaves para la barra lateral (Principio 8) */
+.spy-link-df.active {
+    color: #9333EA;
+    background-color: rgba(168, 85, 247, 0.14);
+    font-weight: 700;
+}
+
+.spy-link-df.active i {
+    color: #84cc16;
+}
+
 .sidebar-text {
     display: inline-block;
     white-space: nowrap;
 }
+
 .sidebar-expanded {
-    width: 16rem !important; /* w-64 */
+    width: 18rem !important;
 }
+
 .sidebar-expanded .sidebar-text {
     opacity: 1 !important;
     width: auto !important;
     display: inline-block !important;
 }
-.sidebar-expanded #sidebar-sub {
+
+.sidebar-expanded .sidebar-sub-group {
     display: flex !important;
 }
 
-/* Modificadores de la flecha */
 .rotate-180-custom {
     transform: rotate(180deg);
+}
+
+/* ================================================================ */
+/* SISTEMA DE DISEÑO — PALETA MONSTERS, INC. & PROYECTO 2 DATAFORGE  */
+/* ================================================================ */
+:root {
+    --bg-dark-base: #0B0F19;
+    --bg-dark-surface: #111827;
+    --bg-dark-card: #1E293B;
+    --color-sulley: #0088CC;
+    --color-sulley-light: #38BDF8;
+    --color-mike: #84CC16;
+    --color-mike-light: #A3E635;
+    --color-randall: #9333EA;
+    --color-randall-light: #A855F7;
+    --color-amber-cda: #F59E0B;
+    --color-red-alert: #EF4444;
+}
+
+/* ================================================================ */
+/* REGLA DE ESPACIOS RESERVADOS PARA IMÁGENES FALTANTES (FALLBACK) */
+/* Principio: Estabilidad Visual y Prevención de Desplazamiento (CLS) */
+/* ================================================================ */
+.img-placeholder-slot {
+    position: relative;
+    width: 100%;
+    min-height: 260px;
+    aspect-ratio: 16 / 9;
+    background-color: #111827;
+    border: 2px dashed #38BDF8;
+    border-radius: 1rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.img-placeholder-slot:hover {
+    border-color: #A855F7;
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.2);
+}
+
+.img-placeholder-slot img.dataforge-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+    z-index: 2;
+    background-color: #0B0F19;
+}
+
+.img-placeholder-slot.is-loaded {
+    border-style: solid;
+    border-color: rgba(56, 189, 248, 0.3);
+}
+
+.img-placeholder-slot.is-loaded img.dataforge-img {
+    display: block;
+}
+
+.img-placeholder-slot.is-loaded .placeholder-fallback {
+    display: none !important;
+}
+
+.placeholder-fallback {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: radial-gradient(circle at center, rgba(56, 189, 248, 0.06) 0%, rgba(17, 24, 39, 0.96) 100%);
+}
+
+/* Pestañas HTA interactivas */
+.hta-tab-btn.active {
+    background-color: #0088CC;
+    color: #ffffff;
+    border-color: #38BDF8;
+    box-shadow: 0 4px 14px rgba(0, 136, 204, 0.35);
+}
+
+.hta-tab-pane {
+    display: none;
+}
+
+.hta-tab-pane.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
 }

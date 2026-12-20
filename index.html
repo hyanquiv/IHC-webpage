@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barberos Inc | Portafolio IHC</title>
+    <title>Barberos Inc. | Portafolio IHC — UNSA</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -11,49 +11,78 @@
             theme: {
                 extend: {
                     colors: {
-                        sulley: '#0284c7', // Primary Blue
-                        sulleyLight: '#38bdf8',
-                        mike: '#84cc16',   // Accent Green
+                        sulley: '#0284c7',       // Primary Blue (Proyecto 1 / Global)
+                        sulleyLight: '#38bdf8',  // Cyan Sulley Accent
+                        mike: '#84cc16',         // Accent Green Mike Wazowski
                         mikeHover: '#65a30d',
-                        cream: '#f8fafc',  // Background
-                        randall: '#312e81', // Dark text / purple
-                        grayMuted: '#94a3b8' // For disabled state
+                        cream: '#f8fafc',        // Light Background
+                        randall: '#312e81',      // Dark Indigo/Purple Text
+                        randallNeon: '#9333EA',  // Randall Boggs Purple (DataForge)
+                        randallLight: '#A855F7',
+                        cdaAmber: '#F59E0B',     // CDA Amber
+                        redAlert: '#EF4444',     // Red Alert
+                        darkBase: '#0B0F19',     // DataForge Canvas Base
+                        darkSurface: '#111827',  // DataForge Card Surface
+                        grayMuted: '#94a3b8'
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
                     }
                 }
             }
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="bg-cream text-randall font-sans antialiased pt-20">
 
-    <!-- Principio 8: Minimizar coste de acceso (Índice de Navegación Lateral Colapsable) -->
-    <!-- Principio 11: Reemplazamiento de memoria por conocimiento en el mundo (ScrollSpy activo) -->
-    <div id="sidebar-wrapper" class="fixed left-0 top-1/4 z-40 flex items-center transform -translate-x-full md:translate-x-0 transition-transform duration-300">
-        <aside id="sidebar" class="bg-white shadow-[4px_4px_15px_rgba(0,0,0,0.1)] rounded-r-2xl border-y border-r border-sulley/20 transition-all duration-300 w-16 overflow-hidden h-auto py-4 flex flex-col group">
-            <nav id="scrollspyNav" class="flex flex-col gap-2 px-2">
-                <!-- Principio 4: Mejora por redundancia (Ícono + Texto) -->
-                <a href="#equipo" class="spy-link flex items-center gap-4 p-2 rounded-xl text-gray-500 hover:bg-sulleyLight/20 hover:text-sulley transition whitespace-nowrap" title="El Equipo">
-                    <i class="fa-solid fa-users w-6 text-center text-xl"></i> <span class="sidebar-text opacity-0 w-0 hidden transition-opacity duration-300 font-bold">El Equipo</span>
+    <!-- ========================================================================= -->
+    <!-- BARRA LATERAL FLOTANTE COLAPSABLE CON SCROLLSPY (Minimizar Coste Acceso)  -->
+    <!-- Principio de Conocimiento en el Mundo: ubicación actual siempre visible   -->
+    <!-- Principio de Redundancia: Ícono vectorial + Etiqueta textual + Color      -->
+    <!-- ========================================================================= -->
+    <div id="sidebar-wrapper" class="fixed left-0 top-24 z-40 flex items-center transform -translate-x-full md:translate-x-0 transition-transform duration-300">
+        <aside id="sidebar" class="bg-white/95 backdrop-blur-md shadow-[4px_4px_20px_rgba(0,0,0,0.12)] rounded-r-2xl border-y border-r border-sulley/20 transition-all duration-300 w-16 max-h-[82vh] overflow-y-auto overflow-x-hidden py-4 flex flex-col group">
+            <nav id="scrollspyNav" class="flex flex-col gap-1.5 px-2">
+                <!-- Inicio / Portafolio -->
+                <a href="#inicio" class="spy-link active flex items-center gap-4 p-2 rounded-xl text-gray-600 hover:bg-sulleyLight/20 hover:text-sulley transition whitespace-nowrap" title="Inicio / Portafolio">
+                    <i class="fa-solid fa-house-chimney w-6 text-center text-lg"></i>
+                    <span class="sidebar-text opacity-0 w-0 hidden transition-opacity duration-300 font-bold text-xs">Inicio / Portafolio</span>
                 </a>
-                <a href="#vr-project" class="spy-link flex items-center gap-4 p-2 rounded-xl text-gray-500 hover:bg-sulleyLight/20 hover:text-sulley transition whitespace-nowrap" title="Proyecto VR">
-                    <i class="fa-solid fa-vr-cardboard w-6 text-center text-xl"></i> <span class="sidebar-text opacity-0 w-0 hidden transition-opacity duration-300 font-bold">Proyecto VR</span>
+
+                <div class="h-px bg-gray-200 my-1"></div>
+
+                <!-- Proyecto 1: Quarintine Checkpoint -->
+                <a href="#vr-project" class="spy-link flex items-center gap-4 p-2 rounded-xl text-gray-600 hover:bg-sulleyLight/20 hover:text-sulley transition whitespace-nowrap" title="Proyecto 1: Quarintine Checkpoint">
+                    <i class="fa-solid fa-vr-cardboard w-6 text-center text-lg text-sulley"></i>
+                    <span class="sidebar-text opacity-0 w-0 hidden transition-opacity duration-300 font-bold text-xs">Proyecto 1: Quarintine Checkpoint</span>
                 </a>
-                <div id="sidebar-sub" class="flex-col pl-4 gap-1 border-l-2 border-gray-200 ml-5 hidden transition-all">
-                    <a href="#fase1" class="spy-link text-xs py-1 text-gray-400 hover:text-mike whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[6px]"></i> Fase 1</a>
-                    <a href="#fase2" class="spy-link text-xs py-1 text-gray-400 hover:text-mike whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[6px]"></i> Fase 2</a>
-                    <a href="#fase3" class="spy-link text-xs py-1 text-gray-400 hover:text-mike whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[6px]"></i> Fase 3</a>
-                    <a href="#fase4" class="spy-link text-xs py-1 text-gray-400 hover:text-mike whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[6px]"></i> Fase 4</a>
-                    <a href="#fase5" class="spy-link text-xs py-1 text-gray-400 hover:text-mike whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[6px]"></i> Fase 5</a>
+                <div id="sidebar-sub" class="sidebar-sub-group flex-col pl-3 gap-1 border-l-2 border-sulley/30 ml-5 hidden transition-all">
+                    <a href="#fase1" class="spy-link text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-sulley whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Fase 1: Lluvia de ideas</a>
+                    <a href="#fase2" class="spy-link text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-sulley whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Fase 2: Storytelling</a>
+                    <a href="#fase3" class="spy-link text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-sulley whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Fase 3: Testing Campus</a>
+                    <a href="#fase4" class="spy-link text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-sulley whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Fase 4: POV &amp; Gameplay</a>
+                    <a href="#fase5" class="spy-link text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-sulley whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Fase 5: Evaluación Final</a>
                 </div>
-                <a href="#mobile-project" class="spy-link flex items-center gap-4 p-2 rounded-xl text-gray-500 hover:bg-sulleyLight/20 hover:text-sulley transition whitespace-nowrap" title="Proyecto Móvil">
-                    <i class="fa-solid fa-mobile-screen w-6 text-center text-xl"></i> <span class="sidebar-text opacity-0 w-0 hidden transition-opacity duration-300 font-bold">Proyecto Móvil</span>
+
+                <div class="h-px bg-gray-200 my-1"></div>
+
+                <!-- Proyecto 2: DataForge -->
+                <a href="#dataforge-project" class="spy-link-df flex items-center gap-4 p-2 rounded-xl text-gray-600 hover:bg-purple-500/15 hover:text-purple-700 transition whitespace-nowrap" title="Proyecto 2: DataForge">
+                    <i class="fa-solid fa-diagram-project w-6 text-center text-lg text-purple-600"></i>
+                    <span class="sidebar-text opacity-0 w-0 hidden transition-opacity duration-300 font-bold text-xs">Proyecto 2: DataForge</span>
                 </a>
+                <div id="sidebar-sub-df" class="sidebar-sub-group flex-col pl-3 gap-1 border-l-2 border-purple-400/40 ml-5 hidden transition-all">
+                    <a href="#df-usuarios" class="spy-link-df text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-purple-700 whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Usuarios</a>
+                    <a href="#df-hta" class="spy-link-df text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-purple-700 whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Tareas (HTA)</a>
+                    <a href="#df-needfinding" class="spy-link-df text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-purple-700 whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Needfinding</a>
+                    <a href="#df-necesidades" class="spy-link-df text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-purple-700 whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Necesidades e Insights</a>
+                    <a href="#df-storyboard" class="spy-link-df text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-purple-700 whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Propuesta y Storyboard</a>
+                    <a href="#df-papers" class="spy-link-df text-xs py-1 px-2 rounded-lg text-gray-500 hover:text-purple-700 whitespace-nowrap flex items-center gap-2"><i class="fa-solid fa-circle text-[5px]"></i> Papers IEEE</a>
+                </div>
             </nav>
         </aside>
         <button id="toggleSidebarBtn" class="bg-sulley text-white w-8 h-12 rounded-r-lg shadow-md flex items-center justify-center hover:bg-sulleyLight transition-colors md:hidden" title="Abrir Índice">
@@ -64,94 +93,240 @@
         </button>
     </div>
 
-
-    <!-- Principio 8: Minimizar coste de acceso (Menú fijo) -->
-    <!-- Principio 13: Consistencia (Navegación siempre en el mismo lugar y estilo consistente) -->
-    <header class="fixed top-0 left-0 w-full bg-white shadow-sm z-50 transition-all duration-300">
+    <!-- ========================================================================= -->
+    <!-- CABECERA SUPERIOR FIJA (Menú con Sub-enlaces Desplegables)                -->
+    <!-- Principio de Minimización del Coste de Acceso y Consistencia              -->
+    <!-- ========================================================================= -->
+    <header class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all duration-300 border-b border-gray-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0 flex items-center gap-3">
-                    <i class="fa-solid fa-door-open text-3xl text-sulley"></i>
-                    <span class="font-bold text-2xl tracking-tight text-sulley">BARBEROS <span class="text-mike">INC.</span></span>
-                </div>
-                <nav class="hidden md:flex space-x-8">
-                    <!-- Principio 4: Redundancia (Ícono + Texto) -->
-                    <!-- Principio 1: Legibilidad (Alto contraste de texto sobre fondo blanco) -->
-                    <a href="#equipo" class="text-randall hover:text-sulley font-semibold transition flex items-center gap-2">
-                        <i class="fa-solid fa-users"></i> El Equipo
+                <a href="#inicio" class="flex-shrink-0 flex items-center gap-3 group">
+                    <i class="fa-solid fa-door-open text-3xl text-sulley group-hover:scale-105 transition-transform"></i>
+                    <div>
+                        <span class="font-extrabold text-2xl tracking-tight text-sulley block leading-none">BARBEROS <span class="text-mike">INC.</span></span>
+                        <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-400">Portafolio IHC — UNSA</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-6">
+                    <!-- Inicio / Portafolio -->
+                    <a href="#inicio" class="spy-link text-randall hover:text-sulley font-semibold px-3 py-2 rounded-xl transition flex items-center gap-2 text-sm">
+                        <i class="fa-solid fa-house-chimney"></i> Inicio / Portafolio
                     </a>
-                    <a href="#vr-project" class="text-randall hover:text-sulley font-semibold transition flex items-center gap-2">
-                        <i class="fa-solid fa-vr-cardboard"></i> Proyecto VR
-                    </a>
-                    <a href="#mobile-project" class="text-randall hover:text-sulley font-semibold transition flex items-center gap-2">
-                        <i class="fa-solid fa-mobile-screen"></i> Proyecto Móvil
-                    </a>
+
+                    <!-- Proyecto 1 con Dropdown -->
+                    <div class="relative group">
+                        <a href="#vr-project" class="spy-link text-randall hover:text-sulley font-semibold px-3 py-2 rounded-xl transition flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-vr-cardboard text-sulley"></i>
+                            <span>Proyecto 1: Quarintine Checkpoint</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition-transform"></i>
+                        </a>
+                        <div class="absolute left-0 mt-1 w-56 bg-white rounded-2xl shadow-xl border border-gray-200 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#fase1" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-sulley/10 hover:text-sulley"><i class="fa-solid fa-1 mr-2 text-sulley"></i>Fase 1: Lluvia de ideas</a>
+                            <a href="#fase2" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-sulley/10 hover:text-sulley"><i class="fa-solid fa-2 mr-2 text-sulley"></i>Fase 2: Storytelling &amp; Bocetos</a>
+                            <a href="#fase3" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-sulley/10 hover:text-sulley"><i class="fa-solid fa-3 mr-2 text-sulley"></i>Fase 3: Testing Temprano</a>
+                            <a href="#fase4" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-sulley/10 hover:text-sulley"><i class="fa-solid fa-4 mr-2 text-sulley"></i>Fase 4: POV &amp; Gameplay</a>
+                            <a href="#fase5" class="block px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-sulley/10 hover:text-sulley"><i class="fa-solid fa-5 mr-2 text-mike"></i>Fase 5: Evaluación Final</a>
+                        </div>
+                    </div>
+
+                    <!-- Proyecto 2 con Dropdown -->
+                    <div class="relative group">
+                        <a href="#dataforge-project" class="spy-link-df text-purple-800 hover:text-purple-950 font-semibold px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 transition flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-diagram-project text-purple-600"></i>
+                            <span>Proyecto 2: DataForge</span>
+                            <i class="fa-solid fa-chevron-down text-[10px] opacity-70 group-hover:rotate-180 transition-transform"></i>
+                        </a>
+                        <div class="absolute right-0 mt-1 w-60 bg-[#111827] text-gray-200 rounded-2xl shadow-2xl border border-purple-500/30 py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                            <a href="#df-usuarios" class="block px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-purple-500/20 hover:text-[#38BDF8]"><i class="fa-solid fa-users mr-2 text-[#38BDF8]"></i>2.1 Usuarios</a>
+                            <a href="#df-hta" class="block px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-purple-500/20 hover:text-[#84CC16]"><i class="fa-solid fa-sitemap mr-2 text-[#84CC16]"></i>2.2 Tareas (HTA)</a>
+                            <a href="#df-needfinding" class="block px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-purple-500/20 hover:text-[#A855F7]"><i class="fa-solid fa-comments mr-2 text-[#A855F7]"></i>2.3 Needfinding</a>
+                            <a href="#df-necesidades" class="block px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-purple-500/20 hover:text-[#F59E0B]"><i class="fa-solid fa-lightbulb mr-2 text-[#F59E0B]"></i>2.4 Necesidades e Insights</a>
+                            <a href="#df-storyboard" class="block px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-purple-500/20 hover:text-[#38BDF8]"><i class="fa-solid fa-diagram-project mr-2 text-[#38BDF8]"></i>2.5 Propuesta y Storyboard</a>
+                            <a href="#df-papers" class="block px-4 py-2 text-xs font-semibold text-gray-300 hover:bg-purple-500/20 hover:text-[#84CC16]"><i class="fa-solid fa-graduation-cap mr-2 text-[#84CC16]"></i>2.6 Papers IEEE</a>
+                        </div>
+                    </div>
                 </nav>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- SECCIÓN A: Hero & El Equipo -->
-        <section id="equipo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-            <div class="text-center mb-16">
-                <h1 class="text-5xl md:text-6xl font-extrabold text-sulley mb-6">
-                    Bienvenidos a <span class="text-mike">Barberos Inc.</span>
-                </h1>
-                <p class="text-xl text-randall opacity-80 max-w-3xl mx-auto">
-                    "Asustamos" la mala usabilidad y "cortamos" los problemas de experiencia de usuario. 
-                    Somos un equipo dedicado a crear interfaces accesibles, intuitivas y monstruosamente geniales.
-                </p>
-            </div>
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN 0: PORTADA / HERO GENERAL (#inicio)                           -->
+        <!-- Nota de Arquitectura: No muestra lista general de integrantes en la   -->
+        <!-- portada porque la composición del equipo cambia entre proyectos.      -->
+        <!-- ===================================================================== -->
+        <section id="inicio" class="relative overflow-hidden py-20 md:py-24 bg-gradient-to-b from-sky-50/70 via-cream to-cream scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center mb-14">
+                    <div class="inline-flex items-center gap-2 bg-sulley/10 border border-sulley/20 text-sulley px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-5">
+                        <i class="fa-solid fa-graduation-cap text-mike"></i> Escuela Profesional de Ciencia de la Computación — UNSA
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-sulley mb-6 tracking-tight">
+                        Bienvenidos a <span class="text-mike">Barberos Inc.</span>
+                    </h1>
+                    <p class="text-lg sm:text-xl text-randall/90 max-w-3xl mx-auto leading-relaxed font-medium">
+                        "Asustamos la mala usabilidad y cortamos los problemas de experiencia de usuario".
+                        Portafolio académico de <strong class="text-sulley">Interacción Humano-Computador (IHC)</strong> dedicado a diseñar experiencias interactivas accesibles, intuitivas y fundamentadas científicamente.
+                    </p>
+                </div>
 
-            <!-- Principio 9: Compatibilidad por proximidad (Elementos relacionados están cerca) -->
-            <!-- Ley de Semejanza (Gestalt): Las tarjetas tienen un diseño idéntico visual para agrupar roles similares -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Tarjeta 1 -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 text-center border-t-4 border-mike hover:shadow-xl transition transform hover:-translate-y-1">
-                    <div class="w-24 h-24 bg-mike rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl">
-                        <i class="fa-solid fa-user-astronaut"></i>
-                    </div>
-                    <h3 class="text-xl font-bold">Anthony Aroni Jarata</h3>
-                </div>
-                <!-- Tarjeta 2 -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 text-center border-t-4 border-sulley hover:shadow-xl transition transform hover:-translate-y-1">
-                    <div class="w-24 h-24 bg-sulleyLight rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
-                    <h3 class="text-xl font-bold">Henry Aron Yanqui Vera</h3>
-                </div>
-                <!-- Tarjeta 3 -->
-                <div class="bg-white rounded-2xl shadow-lg p-8 text-center border-t-4 border-sulley hover:shadow-xl transition transform hover:-translate-y-1">
-                    <div class="w-24 h-24 bg-sulleyLight rounded-full mx-auto mb-4 flex items-center justify-center text-white text-4xl">
-                        <i class="fa-solid fa-user-ninja"></i>
-                    </div>
-                    <h3 class="text-xl font-bold">Luis Alberto Ccalluchi Lopez</h3>
+                <!-- 2 Tarjetas de Acceso Rápido (Jump Cards) lado a lado -->
+                <!-- Ley de Región Común y Principio de Minimización del Coste de Acceso -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+                    
+                    <!-- Jump Card 1: Proyecto 1 (Quarintine Checkpoint — VR) -->
+                    <a href="#vr-project" class="group relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl border-2 border-sulley/20 hover:border-sulley transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-36 h-36 bg-sulleyLight/10 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                <span class="inline-flex items-center gap-1.5 bg-sulley/10 text-sulley text-xs font-bold px-3 py-1 rounded-full">
+                                    <i class="fa-solid fa-vr-cardboard"></i> Proyecto 1 · Tema Claro Sulley/Mike
+                                </span>
+                                <span class="inline-flex items-center gap-1 bg-mike text-white text-xs font-bold px-3 py-1 rounded-full shadow-xs">
+                                    <i class="fa-solid fa-check-circle"></i> COMPLETADO
+                                </span>
+                            </div>
+
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-randall group-hover:text-sulley transition-colors mb-3">
+                                Quarintine Checkpoint — Videojuego VR
+                            </h2>
+                            <p class="text-gray-600 text-sm sm:text-base leading-relaxed mb-6">
+                                Simulación inmersiva en Realidad Virtual de control sanitario y toma de decisiones bajo dilemas morales. Documenta las 5 fases desde ideación y storytelling en papel hasta pruebas con Oculus en campus.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl">
+                                <i class="fa-solid fa-users text-sulley"></i> Equipo de 3 integrantes
+                            </span>
+                            <span class="inline-flex items-center gap-2 text-sm font-extrabold text-sulley group-hover:translate-x-1 transition-transform">
+                                Explorar Proyecto 1 <i class="fa-solid fa-arrow-down"></i>
+                            </span>
+                        </div>
+                    </a>
+
+                    <!-- Jump Card 2: Proyecto 2 (DataForge — IA Generativa para Big Data) -->
+                    <a href="#dataforge-project" class="group relative bg-[#0B0F19] text-white rounded-3xl p-8 shadow-xl hover:shadow-2xl border-2 border-purple-500/40 hover:border-[#38BDF8] transition-all duration-300 transform hover:-translate-y-1 flex flex-col justify-between overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-36 h-36 bg-purple-600/15 rounded-full pointer-events-none group-hover:scale-125 transition-transform"></div>
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                <span class="inline-flex items-center gap-1.5 bg-purple-950/80 border border-purple-500/40 text-purple-300 text-xs font-bold px-3 py-1 rounded-full">
+                                    <i class="fa-solid fa-diagram-project text-[#38BDF8]"></i> Proyecto 2 · Tema Oscuro Randall/Sulley
+                                </span>
+                                <span class="inline-flex items-center gap-1 bg-[#84CC16] text-[#0B0F19] text-xs font-extrabold px-3 py-1 rounded-full shadow-xs">
+                                    <i class="fa-solid fa-check-double"></i> COMPLETADO
+                                </span>
+                            </div>
+
+                            <h2 class="text-2xl sm:text-3xl font-extrabold text-white group-hover:text-[#38BDF8] transition-colors mb-3">
+                                DataForge — Interfaz IA Generativa para Big Data
+                            </h2>
+                            <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+                                Rediseño de la experiencia de aprendizaje y modelado de pipelines de Big Data asistido por IA generativa, con lienzo nodal DAG, nodos paramétricos e inspección en Side Drawer aislado.
+                            </p>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-800 flex flex-wrap items-center justify-between gap-3">
+                            <span class="inline-flex items-center gap-2 text-xs font-bold text-purple-200 bg-purple-950/60 border border-purple-500/30 px-3 py-1.5 rounded-xl">
+                                <i class="fa-solid fa-user-group text-[#A855F7]"></i> Equipo de 2 integrantes
+                            </span>
+                            <span class="inline-flex items-center gap-2 text-sm font-extrabold text-[#38BDF8] group-hover:translate-x-1 transition-transform">
+                                Explorar Proyecto 2 <i class="fa-solid fa-arrow-down"></i>
+                            </span>
+                        </div>
+                    </a>
+
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN B: Proyecto VR -->
-        <section id="vr-project" class="bg-white py-20 border-t border-gray-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-4xl font-bold text-sulley mb-4 flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-vr-cardboard"></i> Proyecto 1: Videojuego VR
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN PROYECTO 1: QUARINTINE CHECKPOINT (#vr-project)               -->
+        <!-- Atmósfera: Tema claro clínico/cuarentena con arte SVG espacial VR     -->
+        <!-- ===================================================================== -->
+        <section id="vr-project" class="relative bg-white py-20 border-t border-gray-200 overflow-hidden scroll-mt-20">
+            
+            <!-- Fondo Temático de Arte VR y Control Sanitario (SVG en baja opacidad) -->
+            <!-- Ley de Figura-Fondo (Gestalt): Arte decorativo sutil que no interfiere con la legibilidad -->
+            <div class="absolute inset-0 pointer-events-none opacity-[0.06] z-0 overflow-hidden" aria-hidden="true">
+                <svg class="w-full h-full" viewBox="0 0 1440 1200" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                    <!-- Rejilla espacial en perspectiva 3D -->
+                    <path d="M0 200 H1440 M0 400 H1440 M0 600 H1440 M0 800 H1440 M0 1000 H1440" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="8 8"/>
+                    <path d="M720 0 L0 1200 M720 0 L240 1200 M720 0 L480 1200 M720 0 L720 1200 M720 0 L960 1200 M720 0 L1200 1200 M720 0 L1440 1200" stroke="#0284c7" stroke-width="1.2"/>
+                    <!-- Silueta geométrica de Visor HUD VR -->
+                    <rect x="440" y="90" width="560" height="240" rx="60" stroke="#0284c7" stroke-width="6"/>
+                    <circle cx="590" cy="210" r="65" stroke="#84cc16" stroke-width="4" stroke-dasharray="12 6"/>
+                    <circle cx="850" cy="210" r="65" stroke="#84cc16" stroke-width="4" stroke-dasharray="12 6"/>
+                    <!-- Retículas de escaneo biométrico y ondas de radar sanitario -->
+                    <circle cx="220" cy="680" r="140" stroke="#0284c7" stroke-width="3"/>
+                    <circle cx="220" cy="680" r="95" stroke="#84cc16" stroke-width="2" stroke-dasharray="6 6"/>
+                    <line x1="80" y1="680" x2="360" y2="680" stroke="#84cc16" stroke-width="2"/>
+                    <line x1="220" y1="540" x2="220" y2="820" stroke="#84cc16" stroke-width="2"/>
+                    <!-- Pulso electrocardiograma (ECG) y radar derecho -->
+                    <polyline points="980,720 1050,720 1080,650 1110,790 1140,680 1170,750 1200,720 1320,720" stroke="#84cc16" stroke-width="5" fill="none"/>
+                    <circle cx="1150" cy="720" r="180" stroke="#0284c7" stroke-width="3" stroke-dasharray="14 10"/>
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- 1. Título y Estado de Quarintine Checkpoint -->
+                <div class="text-center mb-12">
+                    <div class="inline-flex items-center gap-2 bg-sulley/10 text-sulley px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-shield-virus"></i> Primer Entregable IHC · Realidad Virtual
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-sulley mb-4 flex flex-wrap items-center justify-center gap-3">
+                        <i class="fa-solid fa-vr-cardboard"></i>
+                        <span>Proyecto 1: Quarintine Checkpoint — Videojuego en Realidad Virtual [COMPLETADO]</span>
                     </h2>
-                    <span class="inline-block bg-mike text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide shadow-sm">
+                    <span class="inline-block bg-mike text-white px-4 py-1.5 rounded-full text-sm font-bold tracking-wide shadow-sm">
                         <i class="fa-solid fa-check-circle mr-1"></i> COMPLETADO
                     </span>
                 </div>
 
-                <!-- Principio 3: Procesamiento top-down (Línea de tiempo vertical para mostrar un progreso cronológico lógico) -->
+                <!-- 3. Bloque de Integrantes del Proyecto 1 (3 Integrantes) -->
+                <!-- Ley de Proximidad y Similitud (Gestalt): Tarjetas homogéneas agrupadas dentro del Proyecto 1 -->
+                <div class="mb-16">
+                    <div class="text-center mb-6">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-500 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-users text-sulley"></i> Equipo del Proyecto 1 (3 Integrantes)
+                        </h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                        <!-- Integrante 1: Anthony Aroni Jarata -->
+                        <div class="bg-white/95 rounded-2xl shadow-md p-6 text-center border-t-4 border-mike border-x border-b border-gray-200 hover:shadow-xl transition transform hover:-translate-y-1">
+                            <div class="w-20 h-20 bg-mike rounded-full mx-auto mb-3 flex items-center justify-center text-white text-3xl shadow-sm">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-randall">Anthony Aroni Jarata</h4>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Co-autor · Quarintine Checkpoint (VR)</p>
+                        </div>
+                        <!-- Integrante 2: Henry Aron Yanqui Vera -->
+                        <div class="bg-white/95 rounded-2xl shadow-md p-6 text-center border-t-4 border-sulley border-x border-b border-gray-200 hover:shadow-xl transition transform hover:-translate-y-1">
+                            <div class="w-20 h-20 bg-sulleyLight rounded-full mx-auto mb-3 flex items-center justify-center text-white text-3xl shadow-sm">
+                                <i class="fa-solid fa-user-tie"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-randall">Henry Aron Yanqui Vera</h4>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Co-autor · Quarintine Checkpoint (VR)</p>
+                        </div>
+                        <!-- Integrante 3: Luis Alberto Ccalluchi Lopez -->
+                        <div class="bg-white/95 rounded-2xl shadow-md p-6 text-center border-t-4 border-sulley border-x border-b border-gray-200 hover:shadow-xl transition transform hover:-translate-y-1">
+                            <div class="w-20 h-20 bg-sulleyLight rounded-full mx-auto mb-3 flex items-center justify-center text-white text-3xl shadow-sm">
+                                <i class="fa-solid fa-user-ninja"></i>
+                            </div>
+                            <h4 class="text-lg font-bold text-randall">Luis Alberto Ccalluchi Lopez</h4>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Co-autor · Quarintine Checkpoint (VR)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Línea de tiempo de las 5 Fases del Proyecto 1 (Conservada intacta) -->
+                <!-- Ley de Continuidad (Gestalt) y Procesamiento Top-Down -->
                 <div class="timeline-container relative border-l-4 border-sulleyLight ml-4 md:ml-12 pl-8 md:pl-12 space-y-16">
                     
                     <!-- Fase 1: Lluvia de ideas -->
-                    <!-- Principio 3: Procesamiento top-down (Progresión cronológica y estructuración jerárquica) -->
-                    <!-- Principio 1: Legibilidad y contraste (Texto de alto contraste y visualización nítida) -->
-                    <!-- Principio 11: Reemplazamiento de memoria por conocimiento en el mundo (Artefactos visuales explícitos) -->
                     <div id="fase1" class="timeline-item relative scroll-mt-24">
-                        <!-- Nodo visual del stepper -->
                         <div class="absolute -left-[42px] md:-left-[58px] bg-sulley w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow-md">1</div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                             <h3 class="text-2xl font-bold text-randall">Fase 1: Lluvia de ideas</h3>
@@ -170,10 +345,6 @@
                     </div>
 
                     <!-- Fase 2: Storytelling & Bocetos -->
-                    <!-- Principio 11: Reemplazamiento de la memoria con información visual (Navegación entre bocetos muy evidente) -->
-                    <!-- Principio 4: Mejora por redundancia (Controles con flechas grandes, íconos intuitivos y etiquetas) -->
-                    <!-- Principio 9: Compatibilidad por proximidad (Cada boceto está agrupado con su contexto narrativo) -->
-                    <!-- Principio 5 y 6 (Gestalt): Similitud y Continuidad en la secuencia de inspección -->
                     <div id="fase2" class="timeline-item relative scroll-mt-24">
                         <div class="absolute -left-[42px] md:-left-[58px] bg-sulley w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow-md">2</div>
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -184,10 +355,9 @@
                         </div>
                         <p class="mb-4 text-gray-600">Diseño en papel de los escenarios y primeros flujos de usuario.</p>
                         
-                        <!-- Carrusel Interactivo de Storytelling (Organizado en 4 slides principales) -->
+                        <!-- Carrusel Interactivo de Storytelling (4 slides principales) -->
                         <div class="carousel-container relative bg-white rounded-2xl shadow-md border border-gray-200 overflow-hidden">
                             
-                            <!-- Controles visuales (Principio 4: Mejora por redundancia - Flechas grandes e íconos intuitivos) -->
                             <button id="btnPrev" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 bg-sulley hover:bg-sulleyLight text-white w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center shadow-xl hover:shadow-2xl transition transform hover:scale-110 active:scale-95 z-30 focus:outline-none focus:ring-4 focus:ring-sulleyLight/50" aria-label="Boceto anterior" title="Boceto anterior">
                                 <i class="fa-solid fa-chevron-left text-xl md:text-2xl"></i>
                             </button>
@@ -195,13 +365,11 @@
                                 <i class="fa-solid fa-chevron-right text-xl md:text-2xl"></i>
                             </button>
 
-                            <!-- Track del Carrusel -->
                             <div class="carousel-track flex transition-transform duration-300 ease-in-out h-full" id="carouselTrack">
                                 
                                 <!-- SLIDE 1: INTRODUCCIÓN -->
                                 <div class="carousel-slide flex-none w-full p-4 sm:p-6 md:p-8 flex flex-col justify-between bg-white">
                                     <div>
-                                        <!-- Encabezado del Slide (Principio 11: Información visual en el mundo) -->
                                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
                                             <div class="flex items-center gap-2">
                                                 <span class="w-7 h-7 rounded-full bg-sulley text-white flex items-center justify-center text-xs font-bold shadow-sm">1</span>
@@ -212,13 +380,11 @@
                                             </span>
                                         </div>
 
-                                        <!-- Imagen: Introducción -->
                                         <div class="bg-slate-50 rounded-xl p-2 sm:p-4 border border-gray-200 flex items-center justify-center mb-4">
                                             <img src="img/Storytelling-VR/01 intro.jpg" alt="Introducción" class="w-full max-h-[380px] md:max-h-[420px] object-contain rounded-lg shadow-sm border border-gray-100">
                                         </div>
                                     </div>
 
-                                    <!-- Texto descriptivo tal cual especificado -->
                                     <div class="bg-cream p-4 rounded-xl border-l-4 border-sulley border-t border-r border-b border-gray-200">
                                         <p class="text-randall font-medium text-sm md:text-base leading-relaxed">
                                             <i class="fa-solid fa-quote-left text-sulley mr-2 opacity-40"></i>Mundo donde personas ven a través de una reja una zona segura que se detalla a través de un cartel.<i class="fa-solid fa-quote-right text-sulley ml-2 opacity-40"></i>
@@ -229,21 +395,17 @@
                                 <!-- SLIDE 2: PACIENTE 1 (APROBADO) -->
                                 <div class="carousel-slide flex-none w-full p-4 sm:p-6 md:p-8 flex flex-col justify-between bg-white">
                                     <div>
-                                        <!-- Encabezado del Slide -->
                                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
                                             <div class="flex items-center gap-2">
                                                 <span class="w-7 h-7 rounded-full bg-mike text-white flex items-center justify-center text-xs font-bold shadow-sm">2</span>
                                                 <h4 class="text-xl font-bold text-randall">Slide 2: Paciente 1 (Aprobado)</h4>
                                             </div>
-                                            <!-- Principio 4: Redundancia (Color + Ícono + Texto) -->
                                             <span class="bg-mike/20 text-mikeHover text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                                 <i class="fa-solid fa-circle-check"></i> Veredicto: Aprobado
                                             </span>
                                         </div>
 
-                                        <!-- Secuencia de Bocetos en Grilla (Principio 11: Reemplazamiento de memoria por información visual) -->
                                         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4 mb-4">
-                                            <!-- Boceto 02_a -->
                                             <div class="bg-slate-50 rounded-xl border border-gray-200 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-sulley bg-sulley/10 px-2 py-0.5 rounded flex items-center gap-1">
@@ -254,7 +416,6 @@
                                                 <p class="text-[11px] text-center text-gray-500 font-medium mt-1.5">Llegada del paciente</p>
                                             </div>
 
-                                            <!-- Boceto 02_b -->
                                             <div class="bg-slate-50 rounded-xl border border-gray-200 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded flex items-center gap-1">
@@ -265,7 +426,6 @@
                                                 <p class="text-[11px] text-center text-gray-500 font-medium mt-1.5">Revisión de mordida</p>
                                             </div>
 
-                                            <!-- Boceto 02_c -->
                                             <div class="bg-slate-50 rounded-xl border border-gray-200 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded flex items-center gap-1">
@@ -276,7 +436,6 @@
                                                 <p class="text-[11px] text-center text-gray-500 font-medium mt-1.5">Signos vitales altos</p>
                                             </div>
 
-                                            <!-- Boceto 02_d -->
                                             <div class="bg-slate-50 rounded-xl border border-mike/40 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-mikeHover bg-mike/20 px-2 py-0.5 rounded flex items-center gap-1">
@@ -289,7 +448,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Texto descriptivo tal cual especificado -->
                                     <div class="bg-cream p-4 rounded-xl border-l-4 border-mike border-t border-r border-b border-gray-200">
                                         <p class="text-randall font-medium text-sm md:text-base leading-relaxed">
                                             <i class="fa-solid fa-quote-left text-mike mr-2 opacity-40"></i>El paciente llega asegurando que fue mordido por un perro pero que está sano. En la revisión del brazo obviamente está mordido y tiene el pulso acelerado. Paciente 1 aprobado (el protagonista se cree el cuento).<i class="fa-solid fa-quote-right text-mike ml-2 opacity-40"></i>
@@ -300,21 +458,17 @@
                                 <!-- SLIDE 3: PACIENTE 2 (RECHAZADA) -->
                                 <div class="carousel-slide flex-none w-full p-4 sm:p-6 md:p-8 flex flex-col justify-between bg-white">
                                     <div>
-                                        <!-- Encabezado del Slide -->
                                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
                                             <div class="flex items-center gap-2">
                                                 <span class="w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-bold shadow-sm">3</span>
                                                 <h4 class="text-xl font-bold text-randall">Slide 3: Paciente 2 (Rechazada)</h4>
                                             </div>
-                                            <!-- Principio 4: Redundancia (Color + Ícono + Texto) -->
                                             <span class="bg-rose-100 text-rose-700 text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                                 <i class="fa-solid fa-circle-xmark"></i> Veredicto: Rechazada
                                             </span>
                                         </div>
 
-                                        <!-- Secuencia de Bocetos en Grilla (5 bocetos) -->
                                         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4 mb-4">
-                                            <!-- Boceto 03_a -->
                                             <div class="bg-slate-50 rounded-xl border border-gray-200 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-sulley bg-sulley/10 px-2 py-0.5 rounded flex items-center gap-1">
@@ -325,7 +479,6 @@
                                                 <p class="text-[11px] text-center text-gray-500 font-medium mt-1.5">Llegada y aspecto pálido</p>
                                             </div>
 
-                                            <!-- Boceto 03_b -->
                                             <div class="bg-slate-50 rounded-xl border border-gray-200 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-sulley bg-sulley/10 px-2 py-0.5 rounded flex items-center gap-1">
@@ -336,7 +489,6 @@
                                                 <p class="text-[11px] text-center text-gray-500 font-medium mt-1.5">Brazo intacto</p>
                                             </div>
 
-                                            <!-- Boceto 03_c -->
                                             <div class="bg-slate-50 rounded-xl border border-gray-200 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-sulley bg-sulley/10 px-2 py-0.5 rounded flex items-center gap-1">
@@ -347,7 +499,6 @@
                                                 <p class="text-[11px] text-center text-gray-500 font-medium mt-1.5">Signos normales</p>
                                             </div>
 
-                                            <!-- Boceto 03_d -->
                                             <div class="bg-slate-50 rounded-xl border border-amber-300 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded flex items-center gap-1">
@@ -358,7 +509,6 @@
                                                 <p class="text-[11px] text-center text-amber-700 font-semibold mt-1.5">Ojos rojos anómalos</p>
                                             </div>
 
-                                            <!-- Boceto 03_e -->
                                             <div class="bg-slate-50 rounded-xl border border-rose-300 p-2 flex flex-col shadow-sm">
                                                 <div class="flex items-center justify-between mb-1.5 px-1">
                                                     <span class="text-[11px] font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded flex items-center gap-1">
@@ -371,7 +521,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Texto descriptivo tal cual especificado -->
                                     <div class="bg-cream p-4 rounded-xl border-l-4 border-rose-500 border-t border-r border-b border-gray-200">
                                         <p class="text-randall font-medium text-sm md:text-base leading-relaxed">
                                             <i class="fa-solid fa-quote-left text-rose-500 mr-2 opacity-40"></i>Llega con ojos extrañamente rojos diciendo que no pudo dormir y se pone pálida. El cuerpo está sin heridas y el pulso es normal. Paciente 2 rechazada.<i class="fa-solid fa-quote-right text-rose-500 ml-2 opacity-40"></i>
@@ -382,21 +531,17 @@
                                 <!-- SLIDE 4: LOS FINALES -->
                                 <div class="carousel-slide flex-none w-full p-4 sm:p-6 md:p-8 flex flex-col justify-between bg-white">
                                     <div>
-                                        <!-- Encabezado del Slide -->
                                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
                                             <div class="flex items-center gap-2">
                                                 <span class="w-7 h-7 rounded-full bg-randall text-white flex items-center justify-center text-xs font-bold shadow-sm">4</span>
                                                 <h4 class="text-xl font-bold text-randall">Slide 4: Los Finales</h4>
                                             </div>
-                                            <!-- Principio 4: Redundancia (Color + Ícono + Texto) -->
                                             <span class="bg-randall/10 text-randall text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1.5 shadow-sm">
                                                 <i class="fa-solid fa-code-branch"></i> Desenlace Ramificado
                                             </span>
                                         </div>
 
-                                        <!-- Comparativa Lado a Lado (Principio 11 y Gestalt: Similitud y Contraste) -->
                                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4">
-                                            <!-- Final Bueno -->
                                             <div class="bg-slate-50 rounded-2xl border-2 border-mike/40 p-3 sm:p-4 shadow-sm flex flex-col">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <span class="bg-mike/20 text-mikeHover font-bold text-xs px-3 py-1 rounded-full flex items-center gap-1.5">
@@ -407,7 +552,6 @@
                                                 <p class="text-xs text-center text-mikeHover font-bold mt-2.5">Zona segura protegida</p>
                                             </div>
 
-                                            <!-- Final Malo -->
                                             <div class="bg-slate-50 rounded-2xl border-2 border-randall/30 p-3 sm:p-4 shadow-sm flex flex-col">
                                                 <div class="flex items-center justify-between mb-2">
                                                     <span class="bg-randall/10 text-randall font-bold text-xs px-3 py-1 rounded-full flex items-center gap-1.5">
@@ -420,7 +564,6 @@
                                         </div>
                                     </div>
 
-                                    <!-- Texto descriptivo tal cual especificado -->
                                     <div class="bg-cream p-4 rounded-xl border-l-4 border-randall border-t border-r border-b border-gray-200">
                                         <p class="text-randall font-medium text-sm md:text-base leading-relaxed">
                                             <i class="fa-solid fa-quote-left text-randall mr-2 opacity-40"></i>Final 1: Zona segura protegida. Final 2: Zona segura comprometida, gente infectada adentro.<i class="fa-solid fa-quote-right text-randall ml-2 opacity-40"></i>
@@ -430,9 +573,8 @@
 
                             </div>
                             
-                            <!-- Barra de Navegación e Indicadores Inferiores (Principio 11: Reemplazamiento de memoria y Principio 4: Redundancia) -->
+                            <!-- Barra de Navegación e Indicadores Inferiores -->
                             <div class="bg-slate-50 border-t border-gray-200 px-4 py-3 flex items-center justify-between flex-wrap gap-3">
-                                <!-- Contador de Estado Visible -->
                                 <div class="flex items-center gap-2">
                                     <span class="inline-flex items-center gap-1.5 text-xs font-bold text-sulley bg-white px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
                                         <i class="fa-solid fa-layer-group text-mike"></i>
@@ -440,7 +582,6 @@
                                     </span>
                                 </div>
 
-                                <!-- Indicadores de Posición Interactivos (Puntos/Barras) -->
                                 <div class="flex items-center justify-center gap-2" id="carouselIndicators">
                                     <button class="inline-block w-6 h-2 rounded-full bg-sulley mx-1 indicator active focus:outline-none" aria-label="Ir a Slide 1: Introducción" title="1. Introducción"></button>
                                     <button class="inline-block w-2 h-2 rounded-full bg-gray-300 mx-1 indicator focus:outline-none" aria-label="Ir a Slide 2: Paciente 1 (Aprobado)" title="2. Paciente 1 (Aprobado)"></button>
@@ -448,7 +589,6 @@
                                     <button class="inline-block w-2 h-2 rounded-full bg-gray-300 mx-1 indicator focus:outline-none" aria-label="Ir a Slide 4: Los Finales" title="4. Los Finales"></button>
                                 </div>
 
-                                <!-- Acceso rápido directo (Principio 8: Minimizar coste de acceso) -->
                                 <div class="hidden md:flex items-center gap-1 text-xs font-semibold text-gray-500">
                                     <span class="text-gray-400 mr-1"><i class="fa-solid fa-compass text-sulley"></i> Ir a:</span>
                                     <button type="button" class="slide-jump-btn hover:text-sulley px-2 py-1 rounded hover:bg-white transition" data-index="0">Intro</button>
@@ -463,7 +603,7 @@
 
                         </div>
 
-                        <!-- Video Storytelling: Usuario interactuando con bocetos (Evidencia complementaria del proceso de testeo) -->
+                        <!-- Video Storytelling: Usuario interactuando con bocetos -->
                         <div class="mt-8 bg-cream p-5 md:p-6 rounded-2xl border border-gray-200 shadow-sm">
                             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                                 <h4 class="text-lg font-bold text-sulley flex items-center gap-2">
@@ -484,11 +624,7 @@
 
                     </div>
 
-                    <!-- Fase 3 -->
-                    <!-- Principio 5: Similitud - Agrupando de manera distinta elementos de UI diferentes (Testimonios con diseño de tarjeta y comillas vs Video) -->
-                    <!-- Principio 1: Legibilidad - Alto contraste entre el texto y el fondo para garantizar la óptima lectura de los testimonios -->
-                    <!-- Principio 4: Mejora por redundancia - Íconos de comillas visuales destacados (Verde Mike / Púrpura Randall) + comillas tipográficas + formato de cita -->
-                    <!-- Ley de Proximidad (Gestalt) - Agrupación espacial inmediata entre el contenido de la cita y el perfil/carrera del estudiante evaluador -->
+                    <!-- Fase 3: Testing Temprano (Campus) -->
                     <div id="fase3" class="timeline-item relative scroll-mt-24">
                         <div class="absolute -left-[42px] md:-left-[58px] bg-sulley w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow-md">3</div>
                         <h3 class="text-2xl font-bold mb-4">Fase 3: Testing Temprano (Campus)</h3>
@@ -503,7 +639,6 @@
                             </div>
                             <div class="flex flex-col gap-4 h-full">
                                 <!-- Testimonio 1: Estudiante de Ing. Química -->
-                                <!-- Principio 1: Legibilidad (Contraste óptimo) | Principio 4: Mejora por redundancia (Ícono verde Mike + comillas) | Ley de Proximidad (Agrupación cita-autor) -->
                                 <div class="bg-white p-5 rounded-xl border border-gray-200 border-l-4 border-l-mike shadow-sm hover:shadow-md transition-shadow relative flex-1 flex flex-col justify-between">
                                     <div>
                                         <div class="flex items-center justify-between mb-3">
@@ -516,7 +651,6 @@
                                             "El juego en sí no te indica cómo jugarlo, debes ir tanteando y averiguando cómo funcionan los controles."
                                         </blockquote>
                                     </div>
-                                    <!-- Ley de Proximidad: Agrupación visual directa del perfil/carrera con la cita -->
                                     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-3">
                                         <div class="w-8 h-8 rounded-full bg-mike/20 text-mikeHover flex items-center justify-center text-xs shrink-0 shadow-inner">
                                             <i class="fa-solid fa-flask" title="Ingeniería Química"></i>
@@ -529,7 +663,6 @@
                                 </div>
 
                                 <!-- Testimonio 2: Estudiante de Ing. Civil -->
-                                <!-- Principio 1: Legibilidad (Contraste óptimo) | Principio 4: Mejora por redundancia (Ícono púrpura Randall + comillas) | Ley de Proximidad (Agrupación cita-autor) -->
                                 <div class="bg-white p-5 rounded-xl border border-gray-200 border-l-4 border-l-randall shadow-sm hover:shadow-md transition-shadow relative flex-1 flex flex-col justify-between">
                                     <div>
                                         <div class="flex items-center justify-between mb-3">
@@ -542,7 +675,6 @@
                                             "Me gustó que haya botones y también interacción con los gestos de las manos, normal podía hacerlo funcionar."
                                         </blockquote>
                                     </div>
-                                    <!-- Ley de Proximidad: Agrupación visual directa del perfil/carrera con la cita -->
                                     <div class="mt-4 pt-3 border-t border-gray-100 flex items-center gap-3">
                                         <div class="w-8 h-8 rounded-full bg-randall/15 text-randall flex items-center justify-center text-xs shrink-0 shadow-inner">
                                             <i class="fa-solid fa-helmet-safety" title="Ingeniería Civil"></i>
@@ -557,10 +689,10 @@
                         </div>
                     </div>
 
-                    <!-- Fase 4 -->
+                    <!-- Fase 4: POV & Gameplay -->
                     <div id="fase4" class="timeline-item relative scroll-mt-24">
                         <div class="absolute -left-[42px] md:-left-[58px] bg-sulley w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow-md">4</div>
-                        <h3 class="text-2xl font-bold mb-4">Fase 4: POV & Gameplay</h3>
+                        <h3 class="text-2xl font-bold mb-4">Fase 4: POV &amp; Gameplay</h3>
                         <p class="mb-4 text-gray-600">Versión estable e iterada del proyecto tras aplicar el feedback de los testing.</p>
                         <div class="video-responsive bg-slate-900 rounded-xl overflow-hidden w-full border-4 border-sulley shadow-lg">
                             <iframe src="https://drive.google.com/file/d/1ztC5u3uOtaPjMI3meJC52MP58A8-MgvT/preview" 
@@ -570,7 +702,7 @@
                         </div>
                     </div>
 
-                    <!-- Fase 5 -->
+                    <!-- Fase 5: Evaluación Final -->
                     <div id="fase5" class="timeline-item relative scroll-mt-24">
                         <div class="absolute -left-[42px] md:-left-[58px] bg-mike w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center text-white font-bold border-4 border-white shadow-md">
                             <i class="fa-solid fa-flag-checkered"></i>
@@ -587,60 +719,1050 @@
             </div>
         </section>
 
-        <!-- SECCIÓN C: Proyecto 2 -->
-        <!-- Principio 12: Ayuda predictiva (Haciendo visible el futuro del sistema) -->
-        <!-- Principio 2: Evitar límites absolutos (Utilizando el estado de saturación y escala de grises para comunicar visualmente el estado de "En construcción" o deshabilitado temporalmente) -->
-        <section id="mobile-project" class="bg-gray-100 py-24 border-t border-gray-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-12 opacity-80">
-                    <h2 class="text-4xl font-bold text-gray-500 mb-4 flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-mobile-screen"></i> Proyecto 2: App Móvil
-                    </h2>
-                    <span class="inline-block bg-gray-400 text-white px-4 py-1 rounded-full text-sm font-bold tracking-wide">
-                        <i class="fa-solid fa-person-digging mr-1"></i> PRÓXIMAMENTE
-                    </span>
+        <!-- ===================================================================== -->
+        <!-- SECCIÓN PROYECTO 2: DATAFORGE (#dataforge-project)                    -->
+        <!-- Atmósfera: Tema oscuro tecnológico (#0B0F19 / #111827) con acentos    -->
+        <!-- Morado Randall (#9333EA/#A855F7), Azul Sulley (#38BDF8) y Verde Mike  -->
+        <!-- ===================================================================== -->
+        <section id="dataforge-project" class="relative bg-[#0B0F19] text-gray-200 py-24 border-t-4 border-[#9333EA] overflow-hidden scroll-mt-20">
+            
+            <!-- 4.1. Fondo Temático de Grafos Dirigidos Acíclicos (DAG) en SVG/CSS -->
+            <!-- Ley de Figura-Fondo (Gestalt): Nodos y aristas Bézier en baja opacidad -->
+            <div class="absolute inset-0 pointer-events-none opacity-15 z-0 overflow-hidden" aria-hidden="true">
+                <svg class="w-full h-full" viewBox="0 0 1440 1600" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+                    <!-- Curvas Bézier de conexión DAG (Flujo de izquierda a derecha y bifurcaciones paralelas) -->
+                    <path d="M120 220 C 320 220, 340 120, 540 120" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="6 6"/>
+                    <path d="M120 220 C 320 220, 340 320, 540 320" stroke="#A855F7" stroke-width="2.5"/>
+                    <path d="M620 120 C 800 120, 820 220, 1020 220" stroke="#38BDF8" stroke-width="2.5"/>
+                    <path d="M620 320 C 800 320, 820 220, 1020 220" stroke="#A855F7" stroke-width="2.5" stroke-dasharray="8 4"/>
+                    <path d="M1100 220 C 1220 220, 1260 220, 1360 220" stroke="#84CC16" stroke-width="3"/>
+
+                    <!-- Segundo grafo DAG intermedio -->
+                    <path d="M180 820 C 400 820, 440 680, 680 680" stroke="#A855F7" stroke-width="2"/>
+                    <path d="M180 820 C 400 820, 440 960, 680 960" stroke="#38BDF8" stroke-width="2"/>
+                    <path d="M760 680 C 960 680, 1000 820, 1220 820" stroke="#A855F7" stroke-width="2" stroke-dasharray="5 5"/>
+                    <path d="M760 960 C 960 960, 1000 820, 1220 820" stroke="#38BDF8" stroke-width="2"/>
+
+                    <!-- Tercer grafo DAG inferior -->
+                    <path d="M140 1350 C 380 1350, 420 1230, 660 1230" stroke="#38BDF8" stroke-width="2"/>
+                    <path d="M140 1350 C 380 1350, 420 1470, 660 1470" stroke="#A855F7" stroke-width="2"/>
+                    <path d="M740 1230 C 940 1230, 980 1350, 1180 1350" stroke="#84CC16" stroke-width="2"/>
+                    <path d="M740 1470 C 940 1470, 980 1350, 1180 1350" stroke="#A855F7" stroke-width="2"/>
+
+                    <!-- Nodos rectangulares y hexagonales del DAG -->
+                    <rect x="60" y="195" width="60" height="50" rx="10" stroke="#38BDF8" stroke-width="3" fill="#111827"/>
+                    <rect x="540" y="95" width="80" height="50" rx="10" stroke="#38BDF8" stroke-width="3" fill="#111827"/>
+                    <rect x="540" y="295" width="80" height="50" rx="10" stroke="#A855F7" stroke-width="3" fill="#111827"/>
+                    <polygon points="1060,185 1100,205 1100,235 1060,255 1020,235 1020,205" stroke="#84CC16" stroke-width="3" fill="#111827"/>
+
+                    <rect x="110" y="795" width="70" height="50" rx="10" stroke="#38BDF8" stroke-width="2.5" fill="#111827"/>
+                    <rect x="680" y="655" width="80" height="50" rx="10" stroke="#A855F7" stroke-width="2.5" fill="#111827"/>
+                    <rect x="680" y="935" width="80" height="50" rx="10" stroke="#38BDF8" stroke-width="2.5" fill="#111827"/>
+                    <circle cx="1250" cy="820" r="30" stroke="#84CC16" stroke-width="2.5" fill="#111827"/>
+                </svg>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-24">
+
+                <!-- ================================================================= -->
+                <!-- 4.2. CABECERA DE DATAFORGE & EQUIPO DE TRABAJO (2 INTEGRANTES)    -->
+                <!-- ================================================================= -->
+                <div class="space-y-12">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                        <div class="lg:col-span-8 space-y-5">
+                            <!-- Badges de Estado y Contexto -->
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span class="inline-flex items-center gap-1.5 bg-[#84CC16] text-[#0B0F19] px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow-md">
+                                    <i class="fa-solid fa-check-double"></i> COMPLETADO
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 bg-[#9333EA]/20 text-[#A855F7] border border-[#9333EA]/40 px-3.5 py-1 rounded-full text-xs font-semibold">
+                                    <i class="fa-solid fa-diagram-project"></i> Segundo Entregable IHC · Big Data &amp; GenAI
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 bg-[#0088CC]/20 text-[#38BDF8] border border-[#0088CC]/40 px-3.5 py-1 rounded-full text-xs font-semibold">
+                                    <i class="fa-solid fa-calendar-day"></i> 5 de noviembre de 2026
+                                </span>
+                            </div>
+
+                            <!-- Título Principal -->
+                            <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+                                Proyecto 2: DataForge — Rediseño de Interfaz de IA Generativa para Adquisición de Nuevo Conocimiento en Big Data <span class="text-[#84CC16]">[COMPLETADO]</span>
+                            </h2>
+
+                            <!-- Subtítulo -->
+                            <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+                                Rediseño de la experiencia de aprendizaje y modelado de pipelines de Big Data asistido por IA generativa, superando la <span class="text-[#F59E0B] font-semibold">sobreingeniería</span>, la <span class="text-[#38BDF8] font-semibold">barrera de prompts</span> y la <span class="text-[#EF4444] font-semibold">pérdida de contexto del chat lineal</span>.
+                            </p>
+
+                            <!-- Metadatos y Botón a Repositorio de Evidencias (Google Drive) -->
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <a href="https://drive.google.com/drive/folders/1uYiaROeQEeZmOaK0A3_WXnhyGIJyIMMr?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-gradient-to-r from-[#0088CC] to-[#9333EA] hover:from-[#38BDF8] hover:to-[#A855F7] text-white font-bold px-6 py-3 rounded-xl shadow-lg shadow-purple-600/25 transition transform hover:scale-[1.02]">
+                                    <i class="fa-brands fa-google-drive text-lg"></i>
+                                    <span>Repositorio de Evidencias (Google Drive)</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                </a>
+                                <span class="text-xs text-gray-400 font-mono">
+                                    <i class="fa-solid fa-clock text-[#38BDF8] mr-1"></i> Fecha: 5 de noviembre de 2026
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Logo DataForge con Fallback Obligatorio -->
+                        <div class="lg:col-span-4">
+                            <figure class="img-placeholder-slot" data-expected-src="img/DataForge/logo-dataforge.png">
+                                <img src="img/DataForge/logo-dataforge.png" 
+                                     alt="Logo oficial de DataForge — Big Data & Graph Architectures" 
+                                     class="dataforge-img" 
+                                     onerror="handleImgError(this)" 
+                                     onload="handleImgLoad(this)">
+                                <div class="placeholder-fallback">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#9333EA] to-[#38BDF8] p-1 shadow-lg shadow-purple-500/20 mb-3 flex items-center justify-center">
+                                        <div class="w-full h-full bg-[#0B0F19] rounded-[14px] flex items-center justify-center text-3xl text-[#38BDF8]">
+                                            <i class="fa-solid fa-diagram-project"></i>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-xl font-black text-white tracking-wide">Data<span class="text-[#38BDF8]">Forge</span></h3>
+                                    <p class="text-xs text-purple-300 font-mono mt-0.5 mb-2.5">Identidad Visual del Proyecto 2</p>
+                                    <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-[11px] font-mono">
+                                        <i class="fa-solid fa-image"></i> Espacio reservado para: img/DataForge/logo-dataforge.png
+                                    </span>
+                                </div>
+                                <figcaption class="sr-only">Logo oficial de DataForge</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- Bloque de Integrantes del Proyecto 2 (2 Integrantes) -->
+                    <!-- Ley de Similitud y Región Común (Gestalt): Diseño adaptado al tema oscuro -->
+                    <div class="bg-[#111827]/90 rounded-3xl border border-gray-800 p-6 sm:p-8 shadow-xl">
+                        <div class="text-center mb-6">
+                            <h3 class="text-sm font-bold uppercase tracking-widest text-[#A855F7] flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-user-group text-[#38BDF8]"></i> Equipo del Proyecto 2 — DataForge (2 Integrantes)
+                            </h3>
+                            <p class="text-xs text-gray-400 mt-1">
+                                Nota: Luis Alberto Ccalluchi Lopez participó en el Proyecto 1 (VR) y dejó el equipo para esta etapa.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                            <!-- Integrante 1: Henry Aron Yanqui Vera -->
+                            <div class="bg-[#0B0F19] rounded-2xl p-6 text-center border-t-4 border-[#38BDF8] border-x border-b border-gray-800 hover:border-[#38BDF8] transition transform hover:-translate-y-1 shadow-lg">
+                                <div class="w-20 h-20 bg-[#0088CC]/20 border border-[#38BDF8]/40 rounded-full mx-auto mb-3 flex items-center justify-center text-[#38BDF8] text-3xl">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white">Henry Aron Yanqui Vera</h4>
+                                <p class="text-xs text-[#38BDF8] mt-1 font-mono">Co-autor · DataForge (LightVA / IEEE TVCG 2024)</p>
+                            </div>
+                            <!-- Integrante 2: Anthony Aroni Jarata -->
+                            <div class="bg-[#0B0F19] rounded-2xl p-6 text-center border-t-4 border-[#A855F7] border-x border-b border-gray-800 hover:border-[#A855F7] transition transform hover:-translate-y-1 shadow-lg">
+                                <div class="w-20 h-20 bg-[#9333EA]/20 border border-[#A855F7]/40 rounded-full mx-auto mb-3 flex items-center justify-center text-[#A855F7] text-3xl">
+                                    <i class="fa-solid fa-user-astronaut"></i>
+                                </div>
+                                <h4 class="text-lg font-bold text-white">Anthony Aroni Jarata</h4>
+                                <p class="text-xs text-[#A855F7] mt-1 font-mono">Co-autor · DataForge (FLOWFORGE / IEEE TVCG 2025)</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Contenedor atenuado que guarda el espacio mental del usuario -->
-                <div class="max-w-3xl mx-auto bg-white p-10 rounded-2xl shadow-sm border-2 border-dashed border-gray-300 text-center grayscale opacity-70 transition duration-500 hover:grayscale-0 hover:opacity-100 hover:border-solid hover:border-mike">
-                    <div class="text-6xl text-gray-300 mb-6">
-                        <i class="fa-solid fa-drafting-compass"></i>
+                <!-- ================================================================= -->
+                <!-- 4.3. SUBSECCIÓN 2.1 — ANÁLISIS DE USUARIOS (#df-usuarios)         -->
+                <!-- ================================================================= -->
+                <div id="df-usuarios" class="scroll-mt-28 space-y-8">
+                    <div class="border-l-4 border-[#38BDF8] pl-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#38BDF8]">Subsección 2.1</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Análisis de Usuarios — Perfil y Contexto Académico
+                        </h3>
                     </div>
-                    <h3 class="text-2xl font-bold text-gray-600 mb-3">En fase de planeación</h3>
-                    <p class="text-gray-500 mb-8 max-w-lg mx-auto">
-                        Actualmente estamos realizando investigación de usuarios, levantamiento de requerimientos y elaborando nuestros primeros wireframes para este proyecto móvil. 
-                        Pronto publicaremos nuestras actualizaciones.
-                    </p>
-                    <!-- Principio 4: Redundancia en botones (Ícono + texto) e indicación clara del estado -->
-                    <button class="bg-gray-300 text-gray-600 font-bold py-3 px-8 rounded-lg cursor-not-allowed flex items-center justify-center gap-2 mx-auto">
-                        <i class="fa-solid fa-lock"></i> Contenido Bloqueado
-                    </button>
+
+                    <!-- Callout de Usuario Objetivo (Destacado) -->
+                    <div class="bg-gradient-to-r from-blue-950/50 via-purple-950/50 to-[#111827] rounded-2xl border-2 border-[#38BDF8]/50 p-6 sm:p-8 shadow-xl relative overflow-hidden">
+                        <div class="relative z-10 flex flex-col md:flex-row gap-5 items-start">
+                            <div class="w-14 h-14 rounded-2xl bg-[#0088CC] text-white flex items-center justify-center text-2xl shrink-0 shadow-lg">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <span class="inline-block bg-[#0088CC]/30 text-[#38BDF8] text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-[#38BDF8]/40">
+                                    Usuario Objetivo Estudiado y Entrevistado
+                                </span>
+                                <h4 class="text-xl sm:text-2xl font-bold text-white">
+                                    Estudiantes de pregrado de Ciencia de la Computación (UNSA, 19 a 25 años, Arequipa, Perú) que ya llevaron el curso de Big Data
+                                </h4>
+                                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                                    Los usuarios estudiados y entrevistados fueron explícitamente <strong class="text-white">estudiantes de pregrado de Ciencia de la Computación (UNSA, 19 a 25 años, Arequipa, Perú) que ya llevaron el curso de Big Data</strong>, contando con experiencia real en programación e intentando asimilar arquitecturas distribuidas de datos a gran escala.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Datos Clave en 2 Columnas -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Uso intensivo de IA (80%) -->
+                        <div class="bg-[#111827] rounded-2xl border border-gray-800 p-6 sm:p-8 flex flex-col justify-between hover:border-[#84CC16]/50 transition-all">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-10 h-10 rounded-xl bg-[#84CC16]/15 text-[#84CC16] border border-[#84CC16]/30 flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-chart-line"></i>
+                                    </span>
+                                    <h4 class="text-lg font-bold text-white">Uso Intensivo de IA (80% del Flujo de Aprendizaje)</h4>
+                                </div>
+                                <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                                    Emplearon chats de IA generativa (<strong class="text-white">Claude, Gemini, ChatGPT</strong>) hasta en un <strong class="text-[#84CC16]">80% de su flujo de aprendizaje (de inicio a fin)</strong> para adquirir nuevo conocimiento sobre las herramientas del sílabo y diseñar sus pipelines semestrales:
+                                </p>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#84CC16]"></i> <span><strong>Apache Kafka</strong> (productores, consumidores, tópicos y brokers).</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#84CC16]"></i> <span><strong>Arquitecturas orientadas a eventos</strong> y subagentes paralelos.</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-[#84CC16]"></i> <span><strong>Aprovisionamiento en AWS académico</strong> y frameworks distribuidos (<strong class="text-white">Spark / Flink</strong>).</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                                <span><i class="fa-solid fa-bolt text-[#84CC16] mr-1"></i> Adopción de inicio a fin: 80%</span>
+                                <span class="text-[#84CC16] font-bold">Métrica Empírica Clave</span>
+                            </div>
+                        </div>
+
+                        <!-- Fricción Cognitiva y Restricciones -->
+                        <div class="bg-[#111827] rounded-2xl border border-gray-800 p-6 sm:p-8 flex flex-col justify-between hover:border-[#F59E0B]/50 transition-all">
+                            <div>
+                                <div class="flex items-center gap-3 mb-4">
+                                    <span class="w-10 h-10 rounded-xl bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                    </span>
+                                    <h4 class="text-lg font-bold text-white">Fricción Cognitiva y Restricciones Académicas</h4>
+                                </div>
+                                <p class="text-sm text-gray-300 leading-relaxed mb-4">
+                                    Enfrentan alta carga mental y fatiga de contexto al traducir arquitecturas distribuidas y paralelas desde una lista de texto secuencial, operando además con cuentas educativas de Cloud con permisos restringidos (<strong class="text-[#F59E0B]">AWS Educate</strong>).
+                                </p>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-[#EF4444]"></i> <span><strong>Incompatibilidad espacial:</strong> El chat lineal oculta las bifurcaciones paralelas.</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-[#EF4444]"></i> <span><strong>Alucinación y sobreingeniería:</strong> Capas empresariales inviables para un proyecto de curso.</span></li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-xmark text-[#EF4444]"></i> <span><strong>Límites de AWS Educate:</strong> Bloqueo de servicios gestionados fuera del sandbox estudiantil.</span></li>
+                                </ul>
+                            </div>
+                            <div class="mt-6 pt-4 border-t border-gray-800 flex items-center justify-between text-xs text-gray-400">
+                                <span><i class="fa-solid fa-lock text-[#F59E0B] mr-1"></i> Entorno: AWS Educate Restringido</span>
+                                <span class="text-[#EF4444] font-bold">Barrera Cognitiva</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- ================================================================= -->
+                <!-- 4.4. SUBSECCIÓN 2.2 — ANÁLISIS JERÁRQUICO DE TAREAS / HTA (#df-hta)-->
+                <!-- ================================================================= -->
+                <div id="df-hta" class="scroll-mt-28 space-y-8">
+                    <div class="border-l-4 border-[#84CC16] pl-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#84CC16]">Subsección 2.2</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Análisis Jerárquico de Tareas (HTA)
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">
+                            Las 5 tareas fundamentales realizadas tradicionalmente en pizarras acrílicas, cuadernos y post-its antes de nuestro rediseño.
+                        </p>
+                    </div>
+
+                    <!-- Pestañas Interactivas HTA -->
+                    <div class="flex flex-wrap gap-2.5 border-b border-gray-800 pb-4">
+                        <button type="button" class="hta-tab-btn active text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-[#38BDF8] bg-[#0088CC] text-white transition flex items-center gap-2" data-tab="tab-t1">
+                            <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px]">1</span>
+                            <span>Tarea 1: Requerimientos</span>
+                        </button>
+                        <button type="button" class="hta-tab-btn text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-gray-700 bg-gray-800/80 text-gray-300 hover:text-white transition flex items-center gap-2" data-tab="tab-t2">
+                            <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px]">2</span>
+                            <span>Tarea 2: Estudiar Herramientas</span>
+                        </button>
+                        <button type="button" class="hta-tab-btn text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-gray-700 bg-gray-800/80 text-gray-300 hover:text-white transition flex items-center gap-2" data-tab="tab-t3">
+                            <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px]">3</span>
+                            <span>Tarea 3: Evitar Sobreingeniería</span>
+                        </button>
+                        <button type="button" class="hta-tab-btn text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-gray-700 bg-gray-800/80 text-gray-300 hover:text-white transition flex items-center gap-2" data-tab="tab-t4">
+                            <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px]">4</span>
+                            <span>Tarea 4: Bocetar Flujos Paralelos</span>
+                        </button>
+                        <button type="button" class="hta-tab-btn text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl border border-gray-700 bg-gray-800/80 text-gray-300 hover:text-white transition flex items-center gap-2" data-tab="tab-t5">
+                            <span class="w-5 h-5 rounded-full bg-white/20 text-white flex items-center justify-center text-[10px]">5</span>
+                            <span>Tarea 5: Adaptar según Feedback</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-10 shadow-2xl">
+                        <!-- Tarea 1 -->
+                        <div id="tab-t1" class="hta-tab-pane active space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#38BDF8] font-bold">Tarea 1</span>
+                                    <h4 class="text-xl sm:text-2xl font-black text-white">Analizar y descomponer los requerimientos del problema de Big Data</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-blue-950/60 border border-[#38BDF8]/40 text-[#38BDF8] px-3.5 py-1.5 rounded-full">
+                                    <i class="fa-solid fa-clock mr-1"></i> Duración: 1 - 2 h
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                <div class="lg:col-span-7 space-y-3 text-sm text-gray-300">
+                                    <p class="font-bold text-[#84CC16] uppercase text-xs tracking-wider"><i class="fa-solid fa-list-check mr-1"></i> Descomposición de Acciones:</p>
+                                    <p class="bg-gray-800/60 p-4 rounded-xl border border-gray-700/60">
+                                        Identificar las dimensiones de <strong>volumen, velocidad y variedad</strong> de los datos, extraer las herramientas obligatorias del sílabo (Kafka, Spark, AWS) y delimitar los límites de laboratorio antes de proponer una arquitectura.
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-5 bg-red-950/20 border border-red-500/30 rounded-2xl p-5">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#EF4444] bg-red-500/10 px-2.5 py-1 rounded-full mb-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Excepción Crítica
+                                    </span>
+                                    <p class="text-sm text-gray-200 leading-relaxed">
+                                        Enunciado ambiguo o pasar por alto restricciones del entorno académico (permisos y créditos acotados en AWS Educate).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarea 2 -->
+                        <div id="tab-t2" class="hta-tab-pane space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#38BDF8] font-bold">Tarea 2</span>
+                                    <h4 class="text-xl sm:text-2xl font-black text-white">Estudiar y comprender el funcionamiento de las herramientas propuestas en el curso</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-blue-950/60 border border-[#38BDF8]/40 text-[#38BDF8] px-3.5 py-1.5 rounded-full">
+                                    <i class="fa-solid fa-clock mr-1"></i> Duración: 3 - 6 h semanales
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                <div class="lg:col-span-7 space-y-3 text-sm text-gray-300">
+                                    <p class="font-bold text-[#84CC16] uppercase text-xs tracking-wider"><i class="fa-solid fa-list-check mr-1"></i> Descomposición de Acciones:</p>
+                                    <p class="bg-gray-800/60 p-4 rounded-xl border border-gray-700/60">
+                                        Formar un <strong>modelo mental claro de productores, consumidores, tópicos y brokers</strong>, entendiendo cómo se comunican entre sí antes de integrarlos en código.
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-5 bg-red-950/20 border border-red-500/30 rounded-2xl p-5">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#EF4444] bg-red-500/10 px-2.5 py-1 rounded-full mb-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Excepción Crítica
+                                    </span>
+                                    <p class="text-sm text-gray-200 leading-relaxed">
+                                        Bibliografía obsoleta o lenguaje técnico demasiado abstracto sin base previa en Cloud.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarea 3 -->
+                        <div id="tab-t3" class="hta-tab-pane space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#38BDF8] font-bold">Tarea 3</span>
+                                    <h4 class="text-xl sm:text-2xl font-black text-white">Seleccionar y dimensionar los componentes del pipeline evitando la sobreingeniería</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-blue-950/60 border border-[#38BDF8]/40 text-[#38BDF8] px-3.5 py-1.5 rounded-full">
+                                    <i class="fa-solid fa-clock mr-1"></i> Duración: 1 - 2 h
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                <div class="lg:col-span-7 space-y-3 text-sm text-gray-300">
+                                    <p class="font-bold text-[#84CC16] uppercase text-xs tracking-wider"><i class="fa-solid fa-list-check mr-1"></i> Descomposición de Acciones:</p>
+                                    <p class="bg-gray-800/60 p-4 rounded-xl border border-gray-700/60">
+                                        Contrastar la complejidad de las herramientas con la <strong>escala estudiantil real y las credenciales disponibles</strong>, descartando servicios redundantes.
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-5 bg-red-950/20 border border-red-500/30 rounded-2xl p-5">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#EF4444] bg-red-500/10 px-2.5 py-1 rounded-full mb-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Excepción Crítica
+                                    </span>
+                                    <p class="text-sm text-gray-200 leading-relaxed">
+                                        Incluir capas empresariales innecesarias creyendo que un diseño más grande es mejor (sobreingeniería).
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarea 4 -->
+                        <div id="tab-t4" class="hta-tab-pane space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#38BDF8] font-bold">Tarea 4</span>
+                                    <h4 class="text-xl sm:text-2xl font-black text-white">Bocetar manualmente la arquitectura del pipeline y organizar flujos paralelos</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-blue-950/60 border border-[#38BDF8]/40 text-[#38BDF8] px-3.5 py-1.5 rounded-full">
+                                    <i class="fa-solid fa-clock mr-1"></i> Duración: 1 - 3 h
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                <div class="lg:col-span-7 space-y-3 text-sm text-gray-300">
+                                    <p class="font-bold text-[#84CC16] uppercase text-xs tracking-wider"><i class="fa-solid fa-list-check mr-1"></i> Descomposición de Acciones:</p>
+                                    <p class="bg-gray-800/60 p-4 rounded-xl border border-gray-700/60">
+                                        Trazar <strong>ingesta a la izquierda, procesamiento y bifurcaciones paralelas en carriles separados hacia la derecha</strong> sobre pizarras acrílicas, hojas o post-its.
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-5 bg-red-950/20 border border-red-500/30 rounded-2xl p-5">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#EF4444] bg-red-500/10 px-2.5 py-1 rounded-full mb-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Excepción Crítica
+                                    </span>
+                                    <p class="text-sm text-gray-200 leading-relaxed">
+                                        Falta de dominio de software de diagramación y dibujos en papel que obligan a borrar y rehacer todo desde cero al editar etapas intermedias.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tarea 5 -->
+                        <div id="tab-t5" class="hta-tab-pane space-y-6">
+                            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#38BDF8] font-bold">Tarea 5</span>
+                                    <h4 class="text-xl sm:text-2xl font-black text-white">Revisar y adaptar el diseño según retroalimentación académica</h4>
+                                </div>
+                                <span class="text-xs font-semibold bg-blue-950/60 border border-[#38BDF8]/40 text-[#38BDF8] px-3.5 py-1.5 rounded-full">
+                                    <i class="fa-solid fa-clock mr-1"></i> Duración: 30 - 60 min
+                                </span>
+                            </div>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                <div class="lg:col-span-7 space-y-3 text-sm text-gray-300">
+                                    <p class="font-bold text-[#84CC16] uppercase text-xs tracking-wider"><i class="fa-solid fa-list-check mr-1"></i> Descomposición de Acciones:</p>
+                                    <p class="bg-gray-800/60 p-4 rounded-xl border border-gray-700/60">
+                                        Reestructurar bloques y contratos de datos ante <strong>cambios puntuales pedidos por el docente</strong> en las revisiones de laboratorio.
+                                    </p>
+                                </div>
+                                <div class="lg:col-span-5 bg-red-950/20 border border-red-500/30 rounded-2xl p-5">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-[#EF4444] bg-red-500/10 px-2.5 py-1 rounded-full mb-2">
+                                        <i class="fa-solid fa-triangle-exclamation"></i> Excepción Crítica
+                                    </span>
+                                    <p class="text-sm text-gray-200 leading-relaxed">
+                                        Perder el hilo conductor en el chat lineal o dejar etapas desconectadas e incoherentes tras editar un nodo intermedio.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 4.5. SUBSECCIÓN 2.3 — NEEDFINDING: ENTREVISTAS (#df-needfinding)  -->
+                <!-- ================================================================= -->
+                <div id="df-needfinding" class="scroll-mt-28 space-y-8">
+                    <div class="border-l-4 border-[#9333EA] pl-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#A855F7]">Subsección 2.3</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Needfinding: Entrevistas a Estudiantes que ya llevaron Big Data
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">
+                            Cuadrícula de 4 entrevistas semidirigidas con citas textuales, evidencia en Google Drive y entrevistador responsable.
+                        </p>
+                    </div>
+
+                    <!-- Cuadrícula de 4 Tarjetas (Ley de Similitud y Proximidad) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        
+                        <!-- Participante A — Michael Cáceres Cuba -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 flex flex-col justify-between hover:border-[#38BDF8] transition-all shadow-xl">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl bg-[#0088CC]/20 text-[#38BDF8] border border-[#0088CC]/40 flex items-center justify-center font-black">A</div>
+                                        <div>
+                                            <h4 class="text-lg font-bold text-white">Participante A — Michael Cáceres Cuba</h4>
+                                            <p class="text-xs text-gray-400">Entrevistado por Henry Aron Yanqui Vera</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono bg-blue-950/80 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full">111 s</span>
+                                </div>
+                                <div class="bg-[#0B0F19] rounded-xl p-3 border border-gray-800 mb-4 text-xs text-gray-300 space-y-1">
+                                    <p><strong class="text-gray-400">Evidencia en Drive:</strong> <code class="text-[#A3E635]">Michael.aac</code> y <code class="text-[#38BDF8]">Jayan.txt</code> (111 s)</p>
+                                    <p><strong class="text-gray-400">Contexto:</strong> Usó Claude para imaginar su pipeline de Kafka al no tener herramienta dedicada de diagramación.</p>
+                                </div>
+                                <blockquote class="text-sm text-gray-200 italic bg-gray-800/40 p-4 rounded-xl border-l-4 border-[#38BDF8] leading-relaxed">
+                                    "No tengo una herramienta que diseñe pipelines como tal... sin tener que conocer una herramienta, puedo tener ya una idea de la imagen de lo que quiero hacer... a veces no me da exactamente lo que le estoy pidiendo, que quizá puede ser por falta de conocimiento en diseñar prompts".
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        <!-- Participante B — Cristian -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 flex flex-col justify-between hover:border-[#84CC16] transition-all shadow-xl">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl bg-[#84CC16]/20 text-[#A3E635] border border-[#84CC16]/40 flex items-center justify-center font-black">B</div>
+                                        <div>
+                                            <h4 class="text-lg font-bold text-white">Participante B — Cristian</h4>
+                                            <p class="text-xs text-gray-400">Entrevistado por Henry Aron Yanqui Vera</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono bg-lime-950/80 text-[#A3E635] border border-[#84CC16]/40 px-3 py-1 rounded-full">108 s</span>
+                                </div>
+                                <div class="bg-[#0B0F19] rounded-xl p-3 border border-gray-800 mb-4 text-xs text-gray-300 space-y-1">
+                                    <p><strong class="text-gray-400">Evidencia en Drive:</strong> <code class="text-[#A3E635]">Cristian.aac</code> y <code class="text-[#38BDF8]">Cristian.txt</code> (108 s)</p>
+                                    <p><strong class="text-gray-400">Contexto:</strong> Partió desde cero en Cloud (AWS) y frameworks aplicando "aprendizaje en reversa" con Gemini y Claude.</p>
+                                </div>
+                                <blockquote class="text-sm text-gray-200 italic bg-gray-800/40 p-4 rounded-xl border-l-4 border-[#84CC16] leading-relaxed">
+                                    "No sabía nada de Cloud ni tampoco de los frameworks que estamos utilizando... le decía a la IA que me elabore el pipeline, yo lo modificaba y mientras tanto trataba de entender el pipeline... no es tanto culpa de la IA, es más culpa mía por no haberle dado un contexto claro".
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        <!-- Participante C — Alexander Carazas -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 flex flex-col justify-between hover:border-[#A855F7] transition-all shadow-xl">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl bg-[#9333EA]/20 text-[#A855F7] border border-[#9333EA]/40 flex items-center justify-center font-black">C</div>
+                                        <div>
+                                            <h4 class="text-lg font-bold text-white">Participante C — Alexander Carazas</h4>
+                                            <p class="text-xs text-gray-400">Entrevistado por Anthony Aroni Jarata</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono bg-purple-950/80 text-[#A855F7] border border-[#9333EA]/40 px-3 py-1 rounded-full">107 s</span>
+                                </div>
+                                <div class="bg-[#0B0F19] rounded-xl p-3 border border-gray-800 mb-4 text-xs text-gray-300 space-y-1">
+                                    <p><strong class="text-gray-400">Evidencia en Drive:</strong> <code class="text-[#A3E635]">Carazas.aac</code> y <code class="text-[#38BDF8]">Carazas.txt</code> (107 s)</p>
+                                    <p><strong class="text-gray-400">Contexto:</strong> Usó IA como guía paso a paso, sufriendo alucinaciones, versiones obsoletas y pérdida de foco.</p>
+                                </div>
+                                <blockquote class="text-sm text-gray-200 italic bg-gray-800/40 p-4 rounded-xl border-l-4 border-[#A855F7] leading-relaxed">
+                                    "La IA me ayudó básicamente en cómo sería el paso a paso... pero la IA en muchas ocasiones alucina y a veces se sale del contexto, y para que de nuevo se enfoque tenemos que darle el contexto donde nos quedamos".
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        <!-- Participante D — Jamal -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 flex flex-col justify-between hover:border-[#F59E0B] transition-all shadow-xl">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-11 h-11 rounded-2xl bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/40 flex items-center justify-center font-black">D</div>
+                                        <div>
+                                            <h4 class="text-lg font-bold text-white">Participante D — Jamal</h4>
+                                            <p class="text-xs text-gray-400">Entrevistado por Anthony Aroni Jarata</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs font-mono bg-amber-950/80 text-[#F59E0B] border border-[#F59E0B]/40 px-3 py-1 rounded-full">132 s</span>
+                                </div>
+                                <div class="bg-[#0B0F19] rounded-xl p-3 border border-gray-800 mb-4 text-xs text-gray-300 space-y-1">
+                                    <p><strong class="text-gray-400">Evidencia en Drive:</strong> <code class="text-[#A3E635]">Yamal.aac</code> y <code class="text-[#38BDF8]">Yamal.txt</code> (132 s)</p>
+                                    <p><strong class="text-gray-400">Contexto:</strong> Uso en un 80% de inicio a fin para profundizar teoría y flujos con agentes/subagentes.</p>
+                                </div>
+                                <blockquote class="text-sm text-gray-200 italic bg-gray-800/40 p-4 rounded-xl border-l-4 border-[#F59E0B] leading-relaxed">
+                                    "Primero para profundizar en los conceptos y luego como guía práctica... para problemas puntuales la IA busca más información o aplica sobreingeniería, entonces a veces no es conveniente usar eso... en trabajos con agentes y subagentes el trabajo es paralelo, no es tan secuencial".
+                                </blockquote>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 4.6. SUBSECCIÓN 2.4 — 12 NECESIDADES Y 5 INSIGHTS (#df-necesidades)-->
+                <!-- ================================================================= -->
+                <div id="df-necesidades" class="scroll-mt-28 space-y-12">
+                    <div class="border-l-4 border-[#F59E0B] pl-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#F59E0B]">Subsección 2.4</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Las 12 Necesidades y los 5 Insights de Diseño
+                        </h3>
+                    </div>
+
+                    <!-- Las 12 Necesidades en 5 Bloques + Imágenes con Fallback -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Bloque 1: Viabilidad y Simplicidad -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 space-y-5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-[#0088CC]/20 text-[#38BDF8] flex items-center justify-center font-bold text-sm">1</span>
+                                <h4 class="text-lg font-bold text-white">Bloque 1: Viabilidad y Simplicidad</h4>
+                            </div>
+                            <div class="space-y-3 text-xs sm:text-sm text-gray-300">
+                                <div class="bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                    <strong class="text-[#A3E635] block mb-1"><i class="fa-solid fa-cloud-check mr-1"></i> N#1 — Viabilidad en permisos académicos de AWS:</strong>
+                                    Verificar si el pipeline propuesto es viable en los permisos académicos de AWS (S3/EC2 vs. servicios bloqueados).
+                                </div>
+                                <div class="bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                    <strong class="text-[#F59E0B] block mb-1"><i class="fa-solid fa-scissors mr-1"></i> N#2 — Acotar alcance evitando sobreingeniería:</strong>
+                                    Acotar la complejidad arquitectónica evitando sobreingeniería para problemas puntuales del curso.
+                                </div>
+                            </div>
+                            <figure class="img-placeholder-slot" data-expected-src="img/DataForge/needfinding-1-2.png">
+                                <img src="img/DataForge/needfinding-1-2.png" alt="Necesidades 1 y 2" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                <div class="placeholder-fallback">
+                                    <i class="fa-solid fa-cubes-stacked text-3xl text-[#38BDF8] mb-2"></i>
+                                    <h5 class="text-white font-bold text-sm mb-1">Figura: Necesidades N#1 y N#2 (Viabilidad y Simplicidad)</h5>
+                                    <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-[11px] font-mono">
+                                        <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/needfinding-1-2.png
+                                    </span>
+                                </div>
+                            </figure>
+                        </div>
+
+                        <!-- Bloque 2: Estructura y Dimensionamiento -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 space-y-5">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-[#A855F7] flex items-center justify-center font-bold text-sm">2</span>
+                                <h4 class="text-lg font-bold text-white">Bloque 2: Estructura y Dimensionamiento</h4>
+                            </div>
+                            <div class="space-y-3 text-xs sm:text-sm text-gray-300">
+                                <div class="bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                    <strong class="text-[#38BDF8] block mb-1"><i class="fa-solid fa-puzzle-piece mr-1"></i> N#3 — Componentes esenciales vs. secundarios:</strong>
+                                    Distinguir componentes esenciales (Kafka/Spark) de secundarios o sustituibles al modificar el diseño.
+                                </div>
+                                <div class="bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                    <strong class="text-[#A855F7] block mb-1"><i class="fa-solid fa-sliders mr-1"></i> N#4 — Ajuste al conocimiento previo:</strong>
+                                    Ajustar el nivel de abstracción de las explicaciones al conocimiento previo real del estudiante.
+                                </div>
+                            </div>
+                            <figure class="img-placeholder-slot" data-expected-src="img/DataForge/needfinding-3-4.png">
+                                <img src="img/DataForge/needfinding-3-4.png" alt="Necesidades 3 y 4" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                <div class="placeholder-fallback">
+                                    <i class="fa-solid fa-layer-group text-3xl text-[#A855F7] mb-2"></i>
+                                    <h5 class="text-white font-bold text-sm mb-1">Figura: Necesidades N#3 y N#4 (Estructura y Dimensionamiento)</h5>
+                                    <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-[11px] font-mono">
+                                        <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/needfinding-3-4.png
+                                    </span>
+                                </div>
+                            </figure>
+                        </div>
+                    </div>
+
+                    <!-- Bloques 3, 4 y 5 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 space-y-3">
+                            <h4 class="text-base font-bold text-[#84CC16] flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i> 3. Curva de Aprendizaje</h4>
+                            <ul class="space-y-2.5 text-xs text-gray-300">
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#5:</strong> Guía estructurada de inicio a fin conectando teoría y práctica.</li>
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#6:</strong> Visualizar la "imagen" del pipeline sin software especializado de diagramación.</li>
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#7:</strong> Expresar requerimientos sin ingeniería de prompts avanzada.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 space-y-3">
+                            <h4 class="text-base font-bold text-[#38BDF8] flex items-center gap-2"><i class="fa-solid fa-book"></i> 4. Fundamentos y Pertinencia</h4>
+                            <ul class="space-y-2.5 text-xs text-gray-300">
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#8:</strong> Explicar conceptos base implícitos de Cloud y Kafka que un chat común omite.</li>
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#9:</strong> Validar vigencia de versiones (ej. Spark v3.5 actual vs. v1.6 obsoleto).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 space-y-3">
+                            <h4 class="text-base font-bold text-[#A855F7] flex items-center gap-2"><i class="fa-solid fa-code-fork"></i> 5. Flujos Paralelos y Enfoque</h4>
+                            <ul class="space-y-2.5 text-xs text-gray-300">
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#10:</strong> Representar agentes y subagentes en paralelo (no lista secuencial).</li>
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#11:</strong> Mantener persistente el contexto arquitectónico y reencauzar alucinaciones.</li>
+                                <li class="bg-[#0B0F19] p-3 rounded-xl border border-gray-800"><strong class="text-white">N#12:</strong> Filtrar ruido informativo y parrafadas de texto.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Imagen de soporte para N#10-N#12 -->
+                    <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6">
+                        <figure class="img-placeholder-slot" data-expected-src="img/DataForge/needfinding-10-12.png">
+                            <img src="img/DataForge/needfinding-10-12.png" alt="Necesidades 10, 11 y 12" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                            <div class="placeholder-fallback">
+                                <i class="fa-solid fa-code-fork text-3xl text-[#F59E0B] mb-2"></i>
+                                <h5 class="text-white font-bold text-sm mb-1">Figura: Necesidades N#10, N#11 y N#12 (Subagentes en Paralelo y Persistencia de Contexto)</h5>
+                                <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-[11px] font-mono">
+                                    <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/needfinding-10-12.png
+                                </span>
+                            </div>
+                        </figure>
+                    </div>
+
+                    <!-- Los 5 Insights de Diseño -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-[#111827] rounded-2xl border-t-4 border-[#38BDF8] border-x border-b border-gray-800 p-6">
+                            <span class="text-xs font-mono text-[#38BDF8] font-bold">INSIGHT 1</span>
+                            <h5 class="text-base font-bold text-white mt-1 mb-2">Paradoja de la autoinculpación por falta de contexto</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                <em>"No sé pedir lo que aún no sé cómo funciona"</em> (Michael y Cristian). La interfaz debe guiar proactivamente con <strong>Action Chips</strong> y restricciones de AWS pre-cargadas.
+                            </p>
+                        </div>
+                        <div class="bg-[#111827] rounded-2xl border-t-4 border-[#84CC16] border-x border-b border-gray-800 p-6">
+                            <span class="text-xs font-mono text-[#84CC16] font-bold">INSIGHT 2</span>
+                            <h5 class="text-base font-bold text-white mt-1 mb-2">"Aprendizaje inverso" mediante la modificación iterativa</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Cristian y Jamal aprenden pidiendo una base y modificando nodos puntuales mientras comprenden su rol en el flujo de datos.
+                            </p>
+                        </div>
+                        <div class="bg-[#111827] rounded-2xl border-t-4 border-[#A855F7] border-x border-b border-gray-800 p-6">
+                            <span class="text-xs font-mono text-[#A855F7] font-bold">INSIGHT 3</span>
+                            <h5 class="text-base font-bold text-white mt-1 mb-2">Tensión entre chat lineal y naturaleza paralela</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Alexander, Jamal y Michael evidencian que los pipelines y subagentes paralelos requieren un <strong>lienzo DAG</strong> sincronizado con la conversación.
+                            </p>
+                        </div>
+                        <div class="bg-[#111827] rounded-2xl border-t-4 border-[#F59E0B] border-x border-b border-gray-800 p-6">
+                            <span class="text-xs font-mono text-[#F59E0B] font-bold">INSIGHT 4</span>
+                            <h5 class="text-base font-bold text-white mt-1 mb-2">La sobreingeniería obstaculiza el aprendizaje pedagógico</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Jamal demuestra que las arquitecturas empresariales excesivas nublan el aprendizaje de los fundamentos del curso.
+                            </p>
+                        </div>
+                        <div class="bg-[#111827] rounded-2xl border-t-4 border-[#EF4444] border-x border-b border-gray-800 p-6 md:col-span-2 lg:col-span-2">
+                            <span class="text-xs font-mono text-[#EF4444] font-bold">INSIGHT 5</span>
+                            <h5 class="text-base font-bold text-white mt-1 mb-2">El costo cognitivo de la pérdida de contexto en sesiones largas de estudio</h5>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Alexander sufre el desgaste de re-contextualizar manualmente al chat tras cada alucinación. Separar el lienzo Macro del <strong>Side Drawer Micro</strong> elimina esta fricción.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 4.7. SUBSECCIÓN 2.5 — PROPUESTA & STORYBOARD (#df-storyboard)     -->
+                <!-- ================================================================= -->
+                <div id="df-storyboard" class="scroll-mt-28 space-y-12">
+                    <div class="border-l-4 border-[#38BDF8] pl-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#38BDF8]">Subsección 2.5</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Propuesta DataForge: 3 Pilares, Storyboard Interactivo y Maqueta Nodal
+                        </h3>
+                    </div>
+
+                    <!-- Los 3 Pilares Fundamentales -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 space-y-3">
+                            <span class="text-xs font-mono text-[#38BDF8] font-bold uppercase">Pilar 1</span>
+                            <h4 class="text-lg font-bold text-white">Captura de Intención + Lienzo de Pipeline Dinámico (Task Flow)</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Entrada en lenguaje natural o voz que construye en tiempo real el grafo de tareas, priorizando la validación lógica antes de escribir código.
+                            </p>
+                        </div>
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 space-y-3">
+                            <span class="text-xs font-mono text-[#84CC16] font-bold uppercase">Pilar 2</span>
+                            <h4 class="text-lg font-bold text-white">Nodos Paramétricos Compactos sin Chats Incrustados</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Nodos limpios con esquema de entrada/transformación/salida e insignia de compatibilidad con la sesión académica de AWS Educate.
+                            </p>
+                        </div>
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 space-y-3">
+                            <span class="text-xs font-mono text-[#A855F7] font-bold uppercase">Pilar 3</span>
+                            <h4 class="text-lg font-bold text-white">Conversación Contextual por Componente (Side Drawer)</h4>
+                            <p class="text-xs text-gray-300 leading-relaxed">
+                                Panel lateral con <strong>Action Chips</strong> proactivos y aislamiento de memoria Micro por nodo sin alterar el diseño Macro.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Carrusel Interactivo de 3 Escenas del Storyboard -->
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-4">
+                            <h4 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-clapperboard text-[#38BDF8]"></i> Carrusel Interactivo de 3 Escenas (Storyboard)
+                            </h4>
+                            <div class="flex items-center gap-1.5 bg-[#111827] p-1.5 rounded-xl border border-gray-800 text-xs">
+                                <button type="button" class="sb-jump-btn hover:text-[#38BDF8] text-gray-300 px-2.5 py-1 rounded-lg hover:bg-gray-800 transition font-semibold" data-sb-index="0">Tarea 1.1</button>
+                                <span class="text-gray-600">·</span>
+                                <button type="button" class="sb-jump-btn hover:text-[#38BDF8] text-gray-300 px-2.5 py-1 rounded-lg hover:bg-gray-800 transition font-semibold" data-sb-index="1">Tarea 2.1</button>
+                                <span class="text-gray-600">·</span>
+                                <button type="button" class="sb-jump-btn hover:text-[#38BDF8] text-gray-300 px-2.5 py-1 rounded-lg hover:bg-gray-800 transition font-semibold" data-sb-index="2">Tarea 3.1</button>
+                            </div>
+                        </div>
+
+                        <div class="storyboard-carousel-container relative bg-[#111827] rounded-3xl border border-gray-800 overflow-hidden shadow-2xl">
+                            <button id="sbBtnPrev" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 bg-[#0088CC] hover:bg-[#38BDF8] text-white w-11 h-11 rounded-full flex items-center justify-center shadow-2xl transition z-30" aria-label="Escena anterior" title="Escena anterior">
+                                <i class="fa-solid fa-chevron-left"></i>
+                            </button>
+                            <button id="sbBtnNext" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 bg-[#0088CC] hover:bg-[#38BDF8] text-white w-11 h-11 rounded-full flex items-center justify-center shadow-2xl transition z-30" aria-label="Siguiente escena" title="Siguiente escena">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+
+                            <div id="storyboardTrack" class="carousel-track flex transition-transform duration-300 ease-in-out">
+                                <!-- Escena 1: Tarea 1.1 -->
+                                <div class="carousel-slide flex-none w-full p-6 sm:p-10 space-y-6">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-800">
+                                        <h5 class="text-lg sm:text-xl font-bold text-white">Tarea 1.1: Generación en Tiempo Real del Pipeline Visual</h5>
+                                        <span class="text-xs font-mono bg-blue-950 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full">Cubre N#1, N#2, N#6, N#7, N#10</span>
+                                    </div>
+                                    <figure class="img-placeholder-slot" data-expected-src="img/DataForge/storyboard-1.png">
+                                        <img src="img/DataForge/storyboard-1.png" alt="Storyboard Tarea 1.1" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                        <div class="placeholder-fallback">
+                                            <i class="fa-solid fa-diagram-project text-3xl text-[#38BDF8] mb-2"></i>
+                                            <h6 class="text-white font-bold text-sm mb-1">Escena 1 — Tarea 1.1 (Generación en Tiempo Real)</h6>
+                                            <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-xs font-mono">
+                                                <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/storyboard-1.png
+                                            </span>
+                                        </div>
+                                    </figure>
+                                    <p class="text-xs sm:text-sm text-gray-300 bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                        Prompt natural sobre Kafka + 2 subagentes en paralelo + AWS sin exceder cuenta estudiantil → Genera <code class="text-[#38BDF8]">01 | INGESTA (Producer)</code> → <code class="text-[#F59E0B]">02 | KAFKA TOPIC</code> → Bifurcación paralela <code class="text-[#A855F7]">03A | SUBAGENTE IA 01</code> y <code class="text-[#A855F7]">03B | SUBAGENTE IA 02</code> → <code class="text-[#84CC16]">04 | ALMACENAMIENTO AWS (Límite Cuenta Estudiantil)</code>.
+                                    </p>
+                                </div>
+
+                                <!-- Escena 2: Tarea 2.1 -->
+                                <div class="carousel-slide flex-none w-full p-6 sm:p-10 space-y-6">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-800">
+                                        <h5 class="text-lg sm:text-xl font-bold text-white">Tarea 2.1: Inspección Granular y Action Chips Proactivos</h5>
+                                        <span class="text-xs font-mono bg-lime-950 text-[#84CC16] border border-[#84CC16]/40 px-3 py-1 rounded-full">Cubre N#4, N#5, N#8 + Insight 1</span>
+                                    </div>
+                                    <figure class="img-placeholder-slot" data-expected-src="img/DataForge/storyboard-2.png">
+                                        <img src="img/DataForge/storyboard-2.png" alt="Storyboard Tarea 2.1" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                        <div class="placeholder-fallback">
+                                            <i class="fa-solid fa-magnifying-glass-chart text-3xl text-[#84CC16] mb-2"></i>
+                                            <h6 class="text-white font-bold text-sm mb-1">Escena 2 — Tarea 2.1 (Inspección Granular y Action Chips)</h6>
+                                            <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-xs font-mono">
+                                                <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/storyboard-2.png
+                                            </span>
+                                        </div>
+                                    </figure>
+                                    <p class="text-xs sm:text-sm text-gray-300 bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                        Clic en <code class="text-[#F59E0B]">02 | BROKER KAFKA / PARTICIONAMIENTO</code> → Muestra badge verde <strong class="text-[#84CC16]">"Compatible con sesión AWS del curso"</strong> y abre el Panel Lateral con 4 <strong>Action Chips</strong>: <em>"¿Qué función cumple este nodo?"</em>, <em>"¿Por qué se divide en dos ramas?"</em>, <em>"¿Se puede simplificar para evitar sobreingeniería?"</em> y <em>"¿Qué restricciones tiene en AWS Educate?"</em>.
+                                    </p>
+                                </div>
+
+                                <!-- Escena 3: Tarea 3.1 -->
+                                <div class="carousel-slide flex-none w-full p-6 sm:p-10 space-y-6">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-800">
+                                        <h5 class="text-lg sm:text-xl font-bold text-white">Tarea 3.1: Conversación Aislada en Side Drawer</h5>
+                                        <span class="text-xs font-mono bg-purple-950 text-[#A855F7] border border-[#A855F7]/40 px-3 py-1 rounded-full">Cubre N#3, N#9, N#11, N#12</span>
+                                    </div>
+                                    <figure class="img-placeholder-slot" data-expected-src="img/DataForge/storyboard-3.png">
+                                        <img src="img/DataForge/storyboard-3.png" alt="Storyboard Tarea 3.1" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                        <div class="placeholder-fallback">
+                                            <i class="fa-solid fa-window-restore text-3xl text-[#A855F7] mb-2"></i>
+                                            <h6 class="text-white font-bold text-sm mb-1">Escena 3 — Tarea 3.1 (Conversación Aislada en Side Drawer)</h6>
+                                            <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-xs font-mono">
+                                                <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/storyboard-3.png
+                                            </span>
+                                        </div>
+                                    </figure>
+                                    <p class="text-xs sm:text-sm text-gray-300 bg-[#0B0F19] p-4 rounded-2xl border border-gray-800">
+                                        Ajuste localizado solo en <code class="text-[#A855F7]">03A | SUBAGENTE IA 01</code> (<em>"El profesor pidió que solo filtre registros inválidos y no haga agregaciones complejas..."</em>) guardando su historial Micro sin alterar el lienzo Macro.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between px-6 py-4 bg-[#0B0F19] border-t border-gray-800">
+                                <div class="flex items-center gap-2">
+                                    <span class="sb-indicator active w-8 h-2.5 rounded-full bg-[#38BDF8] cursor-pointer"></span>
+                                    <span class="sb-indicator w-2.5 h-2.5 rounded-full bg-gray-600 cursor-pointer"></span>
+                                    <span class="sb-indicator w-2.5 h-2.5 rounded-full bg-gray-600 cursor-pointer"></span>
+                                </div>
+                                <div class="text-xs font-mono text-gray-400">
+                                    Escena <span id="sbCurrentSlideNum" class="text-white font-bold">1</span> de 3
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Maqueta Nodal Interactiva en HTML/CSS (Lienzo DAG 70% + Side Drawer 30%) -->
+                    <div class="space-y-4 pt-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-laptop-code text-[#84CC16]"></i> Maqueta Nodal Interactiva DataForge (Haz clic en cualquier nodo)
+                            </h4>
+                            <span class="text-xs font-mono text-[#A855F7]">Lienzo DAG (70%) + Side Drawer &amp; Simulador SLA (30%)</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-[#111827]/90 p-6 rounded-3xl border border-gray-800 shadow-2xl">
+                            <!-- Lienzo DAG (8 cols ~ 70%) -->
+                            <div class="lg:col-span-8 bg-[#0B0F19] rounded-2xl border border-gray-800 p-5 flex flex-col justify-between space-y-6">
+                                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-800 text-xs">
+                                    <span class="font-mono text-gray-400"><i class="fa-solid fa-terminal text-[#38BDF8] mr-1.5"></i> Lienzo Macro: pipeline-kafka-aws.dag</span>
+                                    <span class="bg-[#84CC16]/20 text-[#A3E635] border border-[#84CC16]/40 px-2.5 py-0.5 rounded-full font-bold">
+                                        <i class="fa-solid fa-check-circle mr-1"></i> Compatible con sesión AWS del curso
+                                    </span>
+                                </div>
+
+                                <div class="space-y-4">
+                                    <!-- Nodo 01 -->
+                                    <div class="interactive-dag-node cursor-pointer bg-[#1E293B] hover:border-[#38BDF8] border border-[#38BDF8]/40 rounded-2xl p-4 transition" data-node="node-01">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-white text-sm">01 | INGESTA (Producer)</span>
+                                            <span class="text-[10px] font-mono bg-blue-950 text-[#38BDF8] px-2 py-0.5 rounded border border-[#38BDF8]/30">Productor de Eventos</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-center text-[#38BDF8] text-xs"><i class="fa-solid fa-arrow-down"></i></div>
+
+                                    <!-- Nodo 02 -->
+                                    <div class="interactive-dag-node cursor-pointer bg-[#1E293B] border-2 border-[#F59E0B] rounded-2xl p-4 transition relative" data-node="node-02">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-white text-sm">02 | KAFKA TOPIC (Broker / Particionamiento)</span>
+                                            <span class="text-[10px] font-bold bg-[#84CC16] text-[#0B0F19] px-2.5 py-0.5 rounded-full">Compatible con sesión AWS del curso</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-center text-[#A855F7] text-xs"><i class="fa-solid fa-code-fork"></i></div>
+
+                                    <!-- Bifurcación Paralela 03A y 03B (Ley de Región Común) -->
+                                    <div class="border-2 border-dashed border-[#A855F7]/50 rounded-2xl p-4 bg-purple-950/15 space-y-3">
+                                        <span class="text-[11px] font-mono uppercase text-[#A855F7] font-bold block">Bifurcación Paralela de Subagentes IA</span>
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                            <div class="interactive-dag-node cursor-pointer bg-[#1E293B] border border-purple-500/40 hover:border-purple-400 rounded-xl p-3.5 transition" data-node="node-03a">
+                                                <span class="font-bold text-white text-xs block">03A | SUBAGENTE IA 01</span>
+                                                <span class="text-[11px] text-gray-300">Solo filtra registros inválidos (Sin agregaciones complejas)</span>
+                                            </div>
+                                            <div class="interactive-dag-node cursor-pointer bg-[#1E293B] border border-purple-500/40 hover:border-purple-400 rounded-xl p-3.5 transition" data-node="node-03b">
+                                                <span class="font-bold text-white text-xs block">03B | SUBAGENTE IA 02</span>
+                                                <span class="text-[11px] text-gray-300">Enriquecimiento contextual en paralelo</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex justify-center text-[#84CC16] text-xs"><i class="fa-solid fa-arrow-down"></i></div>
+
+                                    <!-- Nodo 04 -->
+                                    <div class="interactive-dag-node cursor-pointer bg-[#1E293B] hover:border-[#84CC16] border border-[#84CC16]/40 rounded-2xl p-4 transition" data-node="node-04">
+                                        <div class="flex items-center justify-between">
+                                            <span class="font-bold text-white text-sm">04 | ALMACENAMIENTO AWS (Límite Cuenta Estudiantil)</span>
+                                            <span class="text-[10px] font-mono bg-lime-950 text-[#84CC16] px-2 py-0.5 rounded border border-[#84CC16]/30">Amazon S3 Académico</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Controles FlowForge (Bifurcar, Unir Ramas, Revertir Contexto, docker-compose.yml) -->
+                                <div class="pt-3 border-t border-gray-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700"><i class="fa-solid fa-code-branch text-[#A855F7] mr-1"></i>Bifurcar</button>
+                                        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700"><i class="fa-solid fa-code-merge text-[#38BDF8] mr-1"></i>Unir Ramas</button>
+                                        <button type="button" class="bg-gray-800 hover:bg-gray-700 text-gray-200 px-3 py-1.5 rounded-lg border border-gray-700"><i class="fa-solid fa-rotate-left text-[#F59E0B] mr-1"></i>Revertir Contexto</button>
+                                    </div>
+                                    <span class="font-mono text-[#38BDF8] bg-blue-950/60 border border-[#38BDF8]/30 px-3 py-1.5 rounded-lg">
+                                        <i class="fa-solid fa-file-code mr-1"></i>docker-compose.yml
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Side Drawer + Simulador en Vivo (4 cols ~ 30%) -->
+                            <div class="lg:col-span-4 bg-[#0B0F19] rounded-2xl border-2 border-[#A855F7]/50 p-5 flex flex-col justify-between space-y-5">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between pb-2 border-b border-gray-800">
+                                        <span class="text-xs font-mono uppercase font-bold text-[#A855F7]"><i class="fa-solid fa-window-restore mr-1"></i> Side Drawer (Memoria Micro)</span>
+                                        <span id="drawerAws" class="text-[10px] text-[#84CC16] font-bold"><i class="fa-solid fa-circle-check"></i> Compatible AWS</span>
+                                    </div>
+                                    <div>
+                                        <h5 id="drawerNodeTitle" class="text-base font-black text-white">02 | BROKER KAFKA / PARTICIONAMIENTO</h5>
+                                        <p id="drawerNodeRole" class="text-xs text-gray-400 mt-0.5">Distribución y particionamiento paralelo en tiempo real.</p>
+                                    </div>
+                                    <div class="bg-[#111827] rounded-xl p-3 border border-gray-800 text-xs space-y-1.5">
+                                        <p><strong class="text-gray-400">Recibe:</strong> <span id="drawerRecibe" class="text-gray-200">Event stream sin procesar</span></p>
+                                        <p><strong class="text-gray-400">Transformación:</strong> <span id="drawerTransform" class="text-gray-200">Particionamiento paralelo</span></p>
+                                        <p><strong class="text-gray-400">Entrega:</strong> <span id="drawerEntrega" class="text-gray-200">JSON stream a 2 subagentes</span></p>
+                                    </div>
+
+                                    <!-- 4 Action Chips Proactivos -->
+                                    <div class="space-y-2">
+                                        <span class="text-[11px] font-bold uppercase text-[#38BDF8] block"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> 4 Action Chips Proactivos:</span>
+                                        <div id="drawerChipsContainer" class="flex flex-col gap-1.5"></div>
+                                    </div>
+
+                                    <div class="bg-[#111827] p-3 rounded-xl border border-gray-800">
+                                        <p id="drawerAiMessage" class="text-xs text-gray-300 italic leading-relaxed">
+                                            Selecciona un Action Chip o haz clic en otro nodo del DAG para inspeccionar su memoria Micro aislada.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!-- Simulador en vivo 5k-250k eps y verificación SLA p99 < 200 ms -->
+                                <div class="pt-3 border-t border-gray-800 space-y-2">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="text-gray-400 font-semibold">Simulador (5k–250k eps):</span>
+                                        <span id="stressValueDisplay" class="font-mono text-[#38BDF8] font-bold">50,000 eps</span>
+                                    </div>
+                                    <input id="stressSlider" type="range" min="5000" max="250000" step="5000" value="50000" class="w-full h-1.5 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-[#38BDF8]">
+                                    <div class="flex items-center justify-between text-xs">
+                                        <span class="text-gray-400">Latencia: <strong id="slaLatencyDisplay" class="text-white font-mono">47 ms</strong></span>
+                                        <span id="slaStatusBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#84CC16]/20 text-[#A3E635] border border-[#84CC16]/40 flex items-center gap-1">
+                                            <i class="fa-solid fa-check-circle"></i> SLA p99 &lt; 200 ms
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================================================================= -->
+                <!-- 4.8. SUBSECCIÓN 2.6 — FUNDAMENTACIÓN CIENTÍFICA IEEE (#df-papers) -->
+                <!-- ================================================================= -->
+                <div id="df-papers" class="scroll-mt-28 space-y-8">
+                    <div class="border-l-4 border-[#84CC16] pl-4">
+                        <span class="text-xs font-mono uppercase tracking-widest text-[#84CC16]">Subsección 2.6</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">
+                            Fundamentación Científica Individual (Papers IEEE TVCG)
+                        </h3>
+                        <p class="text-gray-400 text-sm mt-1">
+                            Estado del arte analizado individualmente por cada integrante de DataForge y traducido en mecanismos concretos de la interfaz.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                        <!-- Paper 1: Henry Aron Yanqui Vera — LightVA (IEEE TVCG 2024) -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 space-y-5 shadow-2xl hover:border-[#38BDF8] transition-all">
+                            <div class="flex items-center justify-between pb-3 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#38BDF8] font-bold uppercase">Integrante 1 · DataForge</span>
+                                    <h4 class="text-xl font-black text-white">Henry Aron Yanqui Vera</h4>
+                                </div>
+                                <span class="text-xs font-mono bg-blue-950 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full">IEEE TVCG 2024</span>
+                            </div>
+
+                            <div class="bg-[#0B0F19] p-4 rounded-2xl border border-gray-800 text-xs text-gray-300 space-y-1">
+                                <p><strong class="text-white">Paper:</strong> <em>LightVA: Lightweight Visual Analytics With LLM Agent-Based Task Planning and Execution</em> (Yuheng Zhao et al., IEEE TVCG 2024).</p>
+                                <p><strong class="text-[#84CC16]">Aporte Aplicado:</strong> Aplicó el requisito <strong>R5 (<em>Intuitive analysis process</em>)</strong> para diseñar la dupla entre el panel izquierdo de <strong>Captura de Intención</strong> y el <strong>Lienzo de Pipeline Dinámico</strong>, permitiendo auditar y validar el flujo de tareas antes de escribir código.</p>
+                            </div>
+
+                            <figure class="img-placeholder-slot" data-expected-src="img/DataForge/boceto-henry-lightva.png">
+                                <img src="img/DataForge/boceto-henry-lightva.png" alt="Boceto Henry LightVA" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                <div class="placeholder-fallback">
+                                    <i class="fa-solid fa-pen-nib text-3xl text-[#38BDF8] mb-2"></i>
+                                    <h5 class="text-white font-bold text-sm mb-1">Boceto de Interfaz: LightVA R5 (Henry Yanqui)</h5>
+                                    <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-[11px] font-mono">
+                                        <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/boceto-henry-lightva.png
+                                    </span>
+                                </div>
+                            </figure>
+                        </div>
+
+                        <!-- Paper 2: Anthony Aroni Jarata — FLOWFORGE (IEEE TVCG / IEEE VIS 2025) -->
+                        <div class="bg-[#111827] rounded-3xl border border-gray-800 p-6 sm:p-8 space-y-5 shadow-2xl hover:border-[#A855F7] transition-all">
+                            <div class="flex items-center justify-between pb-3 border-b border-gray-800">
+                                <div>
+                                    <span class="text-xs font-mono text-[#A855F7] font-bold uppercase">Integrante 2 · DataForge</span>
+                                    <h4 class="text-xl font-black text-white">Anthony Aroni Jarata</h4>
+                                </div>
+                                <span class="text-xs font-mono bg-purple-950 text-[#A855F7] border border-[#A855F7]/40 px-3 py-1 rounded-full">IEEE TVCG / VIS 2025</span>
+                            </div>
+
+                            <div class="bg-[#0B0F19] p-4 rounded-2xl border border-gray-800 text-xs text-gray-300 space-y-1">
+                                <p><strong class="text-white">Paper:</strong> <em>FLOWFORGE: Guiding the Creation of Multi-agent Workflows with Design Space Visualization as a Thinking Scaffold</em> (Pan Hao et al., University of Minnesota, IEEE TVCG / IEEE VIS 2025).</p>
+                                <p><strong class="text-[#A855F7]">Aporte Aplicado:</strong> Aplicó prevención de <em>Design Fixation</em>, <em>Divergencia antes de Convergencia</em> (Buxton, 2010), preservación de <em>Antipatrones Podados (Pruned Paths)</em> y <em>Action Ghosting</em> en el prototipo <strong>BigData Stack Advisor / DataForge</strong> con Lienzo DAG (70%) + Inspector/Simulador en vivo (30%, slider 5k–250k eps, verificación SLA <code>p99 &lt; 200 ms</code>, <code>docker-compose.yml</code> y botones <em>Bifurcar</em>, <em>Unir Ramas</em> y <em>Revertir Contexto</em>).</p>
+                            </div>
+
+                            <figure class="img-placeholder-slot" data-expected-src="img/DataForge/propuesta-anthony-flowforge.png">
+                                <img src="img/DataForge/propuesta-anthony-flowforge.png" alt="Propuesta Anthony FlowForge" class="dataforge-img" onerror="handleImgError(this)" onload="handleImgLoad(this)">
+                                <div class="placeholder-fallback">
+                                    <i class="fa-solid fa-network-wired text-3xl text-[#A855F7] mb-2"></i>
+                                    <h5 class="text-white font-bold text-sm mb-1">Propuesta FLOWFORGE &amp; Simulador SLA (Anthony Aroni)</h5>
+                                    <span class="inline-flex items-center gap-1.5 bg-gray-900/90 text-[#38BDF8] border border-[#38BDF8]/40 px-3 py-1 rounded-full text-[11px] font-mono">
+                                        <i class="fa-solid fa-file-image"></i> Espacio reservado para: img/DataForge/propuesta-anthony-flowforge.png
+                                    </span>
+                                </div>
+                            </figure>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </section>
     </main>
 
-    <footer class="bg-randall text-white py-12">
+    <!-- ========================================================================= -->
+    <!-- PIE DE PÁGINA (BARBEROS INC. — UNSA)                                      -->
+    <!-- ========================================================================= -->
+    <footer class="bg-randall text-white py-12 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex flex-col items-center">
-            <div class="flex items-center gap-3 mb-6 text-sulleyLight">
+            <div class="flex items-center gap-3 mb-4 text-sulleyLight">
                 <i class="fa-solid fa-door-open text-3xl"></i>
                 <span class="font-bold text-2xl tracking-tight">BARBEROS <span class="text-mike">INC.</span></span>
             </div>
-            <p class="opacity-80 text-sm max-w-md mx-auto">Portafolio elaborado para el curso de Interacción Humano-Computador, aplicando principios de diseño de UI/UX, accesibilidad y leyes de la Gestalt.</p>
-            <div class="mt-8 pt-8 border-t border-white/10 w-full max-w-md flex justify-center gap-4">
-                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-sulley transition"><i class="fa-brands fa-github"></i></a>
-                <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-sulley transition"><i class="fa-solid fa-envelope"></i></a>
+            <p class="opacity-85 text-sm max-w-xl mx-auto">
+                "Asustamos la mala usabilidad y cortamos los problemas de experiencia de usuario". Portafolio Single-Page elaborado para el curso de Interacción Humano-Computador (EPCC — UNSA).
+            </p>
+            <div class="mt-6 pt-6 border-t border-white/10 w-full max-w-md flex justify-center gap-6 text-xs text-gray-300">
+                <a href="#inicio" class="hover:text-sulleyLight transition">Inicio</a>
+                <a href="#vr-project" class="hover:text-sulleyLight transition">Proyecto 1: VR (Equipo de 3)</a>
+                <a href="#dataforge-project" class="hover:text-mike transition">Proyecto 2: DataForge (Equipo de 2)</a>
             </div>
-            <p class="opacity-60 text-xs mt-6">&copy; 2024 Barberos Inc. Todos los sustos reservados.</p>
+            <p class="opacity-60 text-xs mt-6">&copy; 2026 Barberos Inc. — UNSA. Todos los sustos reservados.</p>
         </div>
     </footer>
 
-
-    <!-- Principio 12: Ayuda predictiva (Anticipa el deseo de regresar arriba) -->
-    <!-- Principio 1: Legibilidad (Color verde Mike Wazowski sobre fondo, alto contraste y forma reconocible) -->
+    <!-- Botón Flotante Back to Top (Minimización del Coste de Acceso) -->
     <button id="backToTopBtn" class="fixed bottom-6 right-6 z-50 bg-mike hover:bg-mikeHover text-white w-14 h-14 rounded-full flex items-center justify-center shadow-[0_4px_14px_rgba(132,204,22,0.5)] transform translate-y-24 opacity-0 transition-all duration-500 focus:outline-none focus:ring-4 focus:ring-mike/50" aria-label="Volver al inicio" title="Volver al inicio">
         <i class="fa-solid fa-arrow-up text-xl"></i>
     </button>
+
     <script src="script.js"></script>
 </body>
 </html>
